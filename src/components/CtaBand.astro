@@ -1,0 +1,71 @@
+---
+// Cierre de página: reservar + alternativa por WhatsApp, sobre ciruela, con dos hojas como eco del monograma.
+import Icon from './Icon.astro';
+import Sprig from './Sprig.astro';
+import { booking, home, site } from '../data/content';
+import { ui } from '../data/ui';
+import { href, whatsappUrl } from '../lib/url';
+
+interface Props {
+  title?: string;
+  text?: string;
+  /** Slug del servicio: llega ya elegido al formulario. */
+  treatment?: string;
+}
+const { title = booking.title, text = booking.intro, treatment } = Astro.props;
+// El parámetro `tratamiento` lo lee src/scripts/booking-page.ts.
+const bookingHref = href(treatment ? `/agendar/?tratamiento=${treatment}` : '/agendar/');
+---
+<section class="cta-band on-dark bg-plum text-paper" aria-labelledby="cta-band-title">
+  <span class="cta-leaf" aria-hidden="true"></span>
+  <span class="cta-leaf-line" aria-hidden="true"></span>
+  <div class="container-x relative grid gap-10 py-[clamp(4rem,2.5rem+5vw,7rem)] lg:grid-cols-[1.4fr_1fr] lg:items-end" data-reveal>
+    <div>
+      <Sprig reveal />
+      <h2 id="cta-band-title" class="t-h2 cta-title mt-6 max-w-[16ch]">{title}</h2>
+      <p class="t-body mt-5 text-card">{text}</p>
+    </div>
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-center lg:flex-col lg:items-start">
+      <a href={bookingHref} class="btn btn-light btn-signature w-full sm:w-fit">
+        {home.ctaPrimary}
+        <Icon name="arrow-right" />
+      </a>
+      <a href={whatsappUrl(site.whatsapp, site.whatsappMessage)} target="_blank" rel="noopener" class="link">
+        <Icon name="whatsapp" />
+        {home.ctaSecondary}
+        <span class="sr-only">{ui.newTab}</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+  }
+  .cta-title {
+    font-size: clamp(2.25rem, 1.7rem + 2.6vw, 3.5rem);
+  }
+  /* Hoja rellena en ciruela profunda y, desplazado, su contorno en salvia: profundidad sin sombras. */
+  .cta-leaf,
+  .cta-leaf-line {
+    position: absolute;
+    z-index: -1;
+    width: clamp(14rem, 10rem + 14vw, 24rem);
+    aspect-ratio: 1;
+    border-radius: 100% 6px;
+    pointer-events: none;
+  }
+  .cta-leaf {
+    right: clamp(-8rem, -3rem - 6vw, -2rem);
+    bottom: -6rem;
+    background: var(--color-plum-deep);
+  }
+  .cta-leaf-line {
+    right: clamp(-5rem, 0rem - 6vw, 1rem);
+    bottom: -3.5rem;
+    border: 1px solid color-mix(in oklab, var(--color-sage) 70%, transparent);
+  }
+</style>

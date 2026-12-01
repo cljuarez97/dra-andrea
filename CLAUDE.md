@@ -1,0 +1,59 @@
+# dra-andrea-landing
+
+Sitio de la Clínica Ginecológica Dra. Andrea (nombre corto «Dra. Andrea»): ginecología y obstetricia en Ciudad de Guatemala. Astro estático multipágina con experiencia tipo app (ClientRouter + barra inferior en móvil) y PWA. Las citas las recibe Bichitech, el sistema de gestión de la clínica.
+
+## Stack
+
+- Astro 7 (`output` estático), `base: '/dra-andrea-landing'`, `trailingSlash: 'always'`, `@astrojs/sitemap` (excluye `offline` y `404`).
+- Tailwind CSS 4 vía `@tailwindcss/vite`. Tokens en `src/styles/global.css` (`@theme`); los colores por defecto de Tailwind están desactivados: usa solo tokens. Los contrastes calculados de cada pareja están en la cabecera del CSS.
+  - Marca: `plum` (tinta de marca, botones), `plum-deep` (sección oscura), `mauve`/`blush` (superficies malva), `mauve-deep` (solo ornamento y texto ≥24px), `sage` (filetes y acentos decorativos; texto solo sobre oscuro), `sage-ink` (texto de acento pequeño), `sage-soft` (superficie salvia).
+  - Neutros: `ivory` (fondo), `card`, `paper`, `ink` (texto), `muted`, `field` (bordes de campos, ≥3:1), `mist` (secundario sobre oscuro), `line`. Estados: `danger`, `success`.
+  - Sobre `mauve` solo texto `ink`, `plum`, `plum-deep` o `sage-ink`.
+- Forma firma: la hoja (`border-radius: var(--leaf) var(--leaf-sm)`, esquinas superior izquierda e inferior derecha). Fotos (`FramedPicture`), tarjetas y numerales en pétalo la usan.
+- Tipografía self-hosted (fontsource, subset latin, `@font-face` generado en `BaseLayout` con respaldos de métricas ajustadas): Petrona (titulares, itálica como acento; precargada) + Figtree (texto e interfaz). Clases: `.t-display`, `.t-h2`, `.t-h3`, `.t-lead`, `.t-body`, `.t-eyebrow` (máx. 1 por sección), `.numeral`.
+- Logotipo: monograma en `src/assets/brand/mark.svg` (una «A» cuyo travesaño es una hoja). `Wordmark.astro` lo combina con «Dra. Andrea» y «Ginecología y obstetricia» en texto real. Favicons, iconos PWA y `src/assets/brand/og.jpg` se generan con `node scripts/brand-assets.mjs` (usa `sharp` y `fontkitten`, que ya trae Astro).
+- Iconos: `lucide-static` (y los propios de `src/components/icons/`) importados con `?raw` en `src/components/icons/icons.ts` y pintados por `Icon.astro` (trazo 1.5, 20px). Para añadir uno, impórtalo en ese mapa. Sin JS de iconos.
+- Imágenes: `<Picture>` de `astro:assets` (AVIF/WebP). Todas salen de `src/data/images.ts`; puntos focales en `src/data/focus.ts` (probados en `src/lib/crop.test.ts`).
+- Tests: Vitest (`src/**/*.test.ts`). Type-check: `@astrojs/check` + TypeScript 6 (astro check no soporta TS 7).
+
+## Estructura
+
+- `src/data/content.ts`: TODO el texto del sitio. Los `[pendiente…]` se ven como `<mark class="pending">` vía `Rich.astro` solo en desarrollo; en producción no se publican (`isPublishable`), tampoco en el JSON-LD ni en `llms.txt`.
+- `src/data/ui.ts`: microcopy de interfaz (aria-labels, 404, offline, textos de Bichitech).
+- `src/data/images.ts`: fotos de demostración de Unsplash (créditos en `docs/creditos-fotos.md`). Ninguna representa a la doctora ni a su equipo. `consultorio` es una recepción de stock, provisional.
+- `src/layouts/BaseLayout.astro`: head (SEO, canonical, OG, PWA, fuentes), skip link, `ClientRouter`, header, footer, barra inferior, botón de WhatsApp, foco al h1 tras navegar.
+- `src/components/`: `SiteHeader` (nav ≥1024px), `BottomNav` (<1024px, `transition:persist`), `WhatsAppFab` (solo ≥1024px), `SiteFooter` (con «Sitio desarrollado por Bichitech» y su logo), `ServiceShowcase` (destacado + lista numerada con `transition:name`), `FramedPicture` (foto en hoja), `FaqList` (`<details>` animado), `Seal` (sello con el monograma), `Sprig` (filete con hoja), `Wordmark`, `CtaBand`, `Rich`, `Icon`, `PwaHead`.
+- `src/pages/`: `/`, `/servicios/`, `/servicios/[slug]/`, `/visitanos/`, `/agendar/` (calendario de horas libres + solicitud: `src/scripts/booking-page.ts`, `src/scripts/booking.ts`, `src/lib/appointments.ts`; junto al formulario, «Reservas gestionadas con Bichitech»), `/privacidad/` (borrador pendiente de revisión legal), `/offline/` (lo precachea `public/sw.js`), `404`, `llms.txt`.
+- `src/lib/`: `url.ts` (`href()` respeta `BASE_URL`; úsalo en todo enlace interno), `pending.ts`, `schema.ts` (JSON-LD), `transitions.ts` (animación de página), `csp.mjs`.
+- Reservas: con `PUBLIC_BOOKING_API` (p. ej. `https://app…/api/public/<clínica>`) en el entorno del build, `src/lib/appointments.ts` usa la API pública de Bichitech y `astro.config.mjs` añade su origen a `connect-src`; sin ella, el calendario muestra el error y ofrece WhatsApp. La web debe estar autorizada en Bichitech (panel de plataforma, «Webs autorizadas»). Paso 1 del formulario: los servicios de `bookableServices` (`content.ts`), con su nombre exacto en Bichitech; el id se pide a `/services` y las horas libres dependen del servicio elegido. `?tratamiento=<slug>` lo deja elegido. En local: config `dra-andrea-bichitech` de `.claude/launch.json` de Bichitech (puerto 4322, origen autorizado en la clínica `dra-andrea`).
+- `public/`: favicons, manifest, `sw.js` (sube `VERSION` si cambias el precache), `bichitech-logo.webp` (logo blanco: ponlo sobre fondo oscuro).
+
+## Reglas
+
+- Enlaces internos siempre con `href('/ruta/')`.
+- Scripts de cliente se inicializan en `astro:page-load` (el ClientRouter no recarga la página) y deben ser idempotentes (`dataset.ready`).
+- Animaciones solo con transform/opacity. Todo queda sin animación con `prefers-reduced-motion: reduce`.
+- CSP: `src/lib/csp.mjs` la inyecta por `<meta>` al terminar el build, con los hashes de los scripts inline de todo el sitio (no usar `security.csp`: no soporta ClientRouter). Sin `onclick` ni otros manejadores inline. Un origen externo nuevo hay que añadirlo en `buildPolicy`.
+- Sin doble borde, sin glassmorphism, sin franjas laterales `border-l`, sin texto con degradado, sin emojis.
+- Ninguna foto de stock se presenta como la doctora, su equipo o el consultorio real.
+- La marca Bichitech queda visible: pie de página y `/agendar/`.
+
+## Comandos
+
+- `pnpm dev` — servidor de desarrollo (http://localhost:4321/dra-andrea-landing/).
+- `pnpm build` — build a `dist/`.
+- `pnpm preview` — sirve `dist/` (Astro 7 lo deja en segundo plano; detenlo con `pnpm astro preview stop`).
+- `pnpm test` — Vitest.
+- `pnpm check` — `astro check` (debe quedar en 0 errores/warnings).
+- `node scripts/brand-assets.mjs` — regenera favicons, iconos PWA y la imagen OG.
+
+## Despliegue
+
+GitHub Actions (`.github/workflows/deploy.yml`, `withastro/action`) publica en GitHub Pages en cada push a `main`. Revisa `pnpm build`, `pnpm check` y `pnpm test` antes de hacer push.
+
+## Pendientes conocidos
+
+- Fotos reales: consultorio, doctora y equipo. Las actuales son de demostración.
+- Datos `[pendiente…]` en `content.ts` (apellido, credenciales y colegiado de la doctora, dirección, teléfono, correo, precios, plazos clínicos). Ver `docs/contenido-pendiente.md`.
+- Coordenadas del edificio (`visit.geo` hoy es el centro de la ciudad) y código postal.
+- Licencia sanitaria MSPAS (pie de página) y revisión legal del aviso de privacidad.

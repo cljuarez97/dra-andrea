@@ -1,0 +1,751 @@
+@import 'tailwindcss';
+
+/*
+ * Clínica Ginecológica Dra. Andrea — "consulta serena": ciruela como tinta de marca, malva empolvado
+ * para superficies, salvia como acento botánico y marfil cálido de fondo. Forma firma: la hoja
+ * (esquinas superior izquierda e inferior derecha redondeadas), que repite la hoja del monograma.
+ *
+ * Contraste WCAG 2.x calculado (luminancia relativa). AA: texto normal ≥4.5, grande (≥24px o ≥18.66px
+ * en negrita) ≥3, componentes gráficos ≥3.
+ *
+ * Sobre fondos claros            ivory   card    paper   blush   mauve   sage-soft
+ *   ink        #29232A  texto    14.27   12.82   15.01   12.62   10.18   12.11
+ *   plum       #5C2A4F  marca    10.28    9.23   10.81    9.09    7.33    8.73
+ *   plum-deep  #3B1A32           14.15   12.71   14.88   12.52   10.09   12.01
+ *   muted      #665A63  2.º      6.08    5.47    6.40    5.38    4.34*   5.17
+ *   sage-ink   #3D5E4B  acento    6.73    6.05    7.08    5.95    4.80    5.71
+ *   danger     #A12F2F            6.59    5.92    6.93    5.83    4.70    5.59
+ *   success    #2F6B4A            5.87    5.28    6.18    5.20    4.19*   4.99
+ *   field      #8B7C87  bordes    3.66    3.29    3.85    3.24    2.61*   3.11   (WCAG 1.4.11, ≥3)
+ *   mauve-deep #946680  ornamento 4.36    3.92    4.59    3.86    3.11    3.71   (solo ≥24px o gráfico)
+ *   sage       #86A48F  líneas    2.53    2.27    2.66    2.24    1.80    2.15   (solo decorativo)
+ *   * No se usa para texto ni bordes sobre `mauve`: ahí solo ink, plum, plum-deep o sage-ink.
+ *
+ * Sobre fondos oscuros           plum-deep   plum    ink
+ *   paper      #FFFCF8            14.88     10.81   15.01
+ *   ivory      #FAF6F1            14.15     10.28   14.27
+ *   card       #F1E9E6            12.71      9.23   12.82
+ *   mist       #CDBFCA  2.º        8.63      6.27    8.70
+ *   sage       #86A48F  acento     5.60      4.07*   5.64   (* sobre plum solo ≥24px o gráfico)
+ *   sage-soft  #DDE7DF            12.01      8.73   12.11
+ *
+ * Botones: paper sobre plum 10.81 · plum-deep sobre paper 14.88. Anillo de foco plum sobre claros
+ * (≥7.3) y paper sobre oscuros (≥10.8).
+ */
+@theme {
+  --color-*: initial;
+  --color-plum: #5c2a4f;
+  --color-plum-deep: #3b1a32;
+  --color-mauve: #e2cdd5;
+  --color-mauve-deep: #946680;
+  --color-blush: #f2e6e9;
+  --color-sage: #86a48f;
+  --color-sage-ink: #3d5e4b;
+  --color-sage-soft: #dde7df;
+  --color-ivory: #faf6f1;
+  --color-card: #f1e9e6;
+  --color-paper: #fffcf8;
+  --color-ink: #29232a;
+  --color-muted: #665a63;
+  --color-field: #8b7c87;
+  --color-mist: #cdbfca;
+  --color-line: #e5d9dc;
+  --color-danger: #a12f2f;
+  --color-success: #2f6b4a;
+
+  --font-serif: 'Petrona Variable', 'Petrona Fallback', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Figtree Variable', 'Figtree Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --container: 72rem;
+  --gutter: clamp(1.25rem, 0.8rem + 2.2vw, 2.5rem);
+  --section: clamp(4rem, 3rem + 5vw, 8rem);
+  --bottom-bar: calc(4rem + env(safe-area-inset-bottom, 0px));
+  /* Forma firma: hoja. Radio grande en dos esquinas opuestas, pequeño en las otras dos. */
+  --leaf: clamp(2rem, 1.2rem + 3.5vw, 4.5rem);
+  --leaf-sm: 6px;
+  --radius-field: 10px;
+  --dur-press: 120ms;
+  --dur-state: 240ms;
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-bottom: calc(var(--bottom-bar) + 1rem);
+    scroll-padding-top: 1rem;
+  }
+  body {
+    font-size: 1.0625rem; /* 17px */
+    line-height: 1.65;
+    min-height: 100dvh;
+    /* La barra inferior fija no debe tapar contenido ni foco (WCAG 2.4.11). */
+    padding-bottom: var(--bottom-bar);
+    overflow-x: clip;
+  }
+  @media (min-width: 64rem) {
+    html {
+      scroll-padding-bottom: 1rem;
+    }
+    body {
+      padding-bottom: 0;
+    }
+  }
+  ::selection {
+    background: var(--color-plum);
+    color: var(--color-paper);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-plum);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  /* Sobre ciruela o tinta el anillo ciruela desaparece. */
+  .on-dark :focus-visible {
+    outline-color: var(--color-paper);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+  a {
+    color: inherit;
+  }
+  [tabindex='-1']:focus {
+    outline: none;
+  }
+  button,
+  a,
+  summary,
+  label,
+  select {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* ---------- Tipografía ----------
+   Petrona (serif humanista, trazo caligráfico suave) para titulares; Figtree para lectura e interfaz.
+   Escala con razón ≈1.25-1.5 entre pasos; titulares fluidos, cuerpo fijo. */
+@layer components {
+  .t-display {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: clamp(2.5rem, 1.85rem + 3.3vw, 4.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+  }
+  .t-h2 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: clamp(2rem, 1.6rem + 2vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+  .t-h3 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.625rem);
+    line-height: 1.22;
+    letter-spacing: -0.005em;
+  }
+  .t-lead {
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
+    line-height: 1.55;
+    max-width: 58ch;
+  }
+  .t-body {
+    max-width: 62ch;
+  }
+  .t-eyebrow {
+    font-size: 0.8125rem; /* 13px */
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.4;
+    color: var(--color-sage-ink);
+  }
+  .t-small {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+  .t-accent {
+    font-style: italic;
+    font-weight: 400;
+  }
+  /* Numerales: Petrona itálica en malva, decorativos (aria-hidden). El texto va en data-n y se pinta
+     con ::before: es ornamento, no contenido, así que no entra en el árbol de accesibilidad. */
+  .numeral {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--color-mauve-deep);
+    line-height: 1;
+    font-variant-numeric: lining-nums;
+  }
+  .numeral::before {
+    content: attr(data-n);
+  }
+
+  /* Datos pendientes: visibles en desarrollo, nunca en producción (Rich.astro). */
+  .pending {
+    background: none;
+    color: var(--color-muted);
+    font-style: italic;
+    font-size: 0.92em;
+    text-decoration: underline dotted color-mix(in oklab, var(--color-sage-ink) 60%, transparent);
+    text-underline-offset: 0.2em;
+  }
+  .on-dark .pending {
+    color: var(--color-mist);
+  }
+
+  /* ---------- Layout ---------- */
+  .container-x {
+    width: 100%;
+    max-width: calc(var(--container) + var(--gutter) * 2);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .section {
+    padding-block: var(--section);
+  }
+  .rule {
+    height: 1px;
+    background: var(--color-line);
+    border: 0;
+  }
+
+  /* ---------- Botones: píldora, calma y objetivo táctil ≥48px ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      transform var(--dur-press) var(--ease-out-quart),
+      background-color var(--dur-state) var(--ease-out-quart),
+      color var(--dur-state) var(--ease-out-quart);
+  }
+  .btn-primary {
+    background: var(--color-plum);
+    color: var(--color-paper);
+  }
+  .btn-primary:hover {
+    background: var(--color-plum-deep);
+  }
+  .btn-ghost {
+    color: var(--color-plum);
+    box-shadow: inset 0 0 0 1px var(--color-plum);
+  }
+  .btn-ghost:hover {
+    background: color-mix(in oklab, var(--color-plum) 7%, transparent);
+  }
+  .btn-light {
+    background: var(--color-paper);
+    color: var(--color-plum-deep);
+  }
+  .btn-light:hover {
+    background: var(--color-sage-soft);
+  }
+  .btn[disabled],
+  .btn[aria-disabled='true'] {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.75rem;
+    font-weight: 600;
+    color: var(--color-plum);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    text-decoration-color: color-mix(in oklab, var(--color-plum) 35%, transparent);
+    transition: text-decoration-color var(--dur-state) var(--ease-out-quart);
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+  .link .icon {
+    transition: transform var(--dur-state) var(--ease-out-quart);
+  }
+  .link:hover .icon-forward {
+    transform: translateX(3px);
+  }
+  .press {
+    transition: transform var(--dur-press) var(--ease-out-quart);
+  }
+  .btn:active,
+  .press:active {
+    transform: scale(0.98);
+  }
+
+  .icon {
+    width: 20px;
+    height: 20px;
+    flex: none;
+  }
+
+  /* ---------- Foto en hoja ---------- */
+  .frame {
+    position: relative;
+  }
+  .frame-media {
+    display: block;
+    aspect-ratio: var(--ratio, auto);
+    overflow: hidden;
+    border-radius: var(--leaf) var(--leaf-sm);
+    background: var(--color-card);
+  }
+  .frame-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--focus, 50% 50%);
+  }
+  /* Fotos verticales (frameCropClass): 4:5 en móvil, 1:1 desde 1024px, para que no ocupen
+     más de una pantalla. El punto focal (--focus) mantiene el sujeto dentro del recorte. */
+  .frame-tall .frame-media {
+    aspect-ratio: 4 / 5;
+  }
+  @media (min-width: 64rem) {
+    .frame-tall .frame-media {
+      aspect-ratio: 1 / 1;
+    }
+  }
+
+  /* ---------- Formularios ---------- */
+  .field-label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    margin-bottom: 0.375rem;
+  }
+  .field-label .optional {
+    font-weight: 400;
+    color: var(--color-muted);
+  }
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 0.875rem;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    border: 1px solid var(--color-field);
+    border-radius: var(--radius-field);
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.4;
+    transition:
+      border-color var(--dur-state) var(--ease-out-quart),
+      box-shadow var(--dur-state) var(--ease-out-quart);
+  }
+  .field:hover {
+    border-color: var(--color-muted);
+  }
+  .field:focus-visible {
+    outline: none;
+    border-color: var(--color-plum);
+    box-shadow: 0 0 0 1px var(--color-plum), 0 0 0 4px color-mix(in oklab, var(--color-plum) 18%, transparent);
+  }
+  .field[aria-invalid='true'] {
+    border-color: var(--color-danger);
+    box-shadow: 0 0 0 1px var(--color-danger);
+  }
+  select.field {
+    appearance: none;
+    padding-right: 2.75rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%235C2A4F' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.875rem center;
+  }
+  textarea.field {
+    min-height: 7.5rem;
+    resize: vertical;
+  }
+  .field-error {
+    display: flex;
+    gap: 0.375rem;
+    align-items: flex-start;
+    margin-top: 0.375rem;
+    font-size: 0.9375rem;
+    color: var(--color-danger);
+  }
+  .field-error[hidden] {
+    display: none;
+  }
+  .field-error .icon {
+    width: 18px;
+    height: 18px;
+    margin-top: 0.15em;
+  }
+
+  /* Oculto visualmente, disponible para lectores de pantalla. */
+  .sr-only-focusable:not(:focus):not(:focus-within) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+@keyframes details-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* ---------- FAQ: <details> con aparición del contenido ---------- */
+@layer components {
+  .faq-item {
+    border-top: 1px solid var(--color-line);
+  }
+  .faq-item:last-child {
+    border-bottom: 1px solid var(--color-line);
+  }
+  .faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.5rem;
+    padding-block: 1rem;
+    font-weight: 600;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    cursor: pointer;
+    list-style: none;
+  }
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-item summary:hover {
+    color: var(--color-plum);
+  }
+  /* Botón en forma de pétalo: la esquina recta apunta al texto. */
+  .faq-icon {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex: none;
+    border-radius: 999px 999px 999px 4px;
+    color: var(--color-plum);
+    box-shadow: inset 0 0 0 1px var(--color-field);
+    transition:
+      background-color var(--dur-state) var(--ease-out-quart),
+      color var(--dur-state) var(--ease-out-quart);
+  }
+  .faq-icon .icon {
+    transition: transform var(--dur-state) var(--ease-out-quart);
+  }
+  .faq-item[open] .faq-icon {
+    background: var(--color-plum);
+    color: var(--color-paper);
+    box-shadow: none;
+  }
+  .faq-item[open] .faq-icon .icon {
+    transform: rotate(45deg);
+  }
+  /* El alto cambia al instante y solo el contenido se anima (transform/opacity):
+     animar el alto recalcularía el layout de todo lo de abajo en cada cuadro. */
+  .faq-item[open] .faq-body > div,
+  .details-reveal[open] .details-reveal-body {
+    animation: details-in 240ms var(--ease-out-quart);
+  }
+  .faq-item:not([open]) summary:hover .faq-icon {
+    background: color-mix(in oklab, var(--color-plum) 8%, transparent);
+  }
+  .on-blush .faq-item {
+    border-color: color-mix(in oklab, var(--color-mauve-deep) 35%, transparent);
+  }
+  .faq-body > div {
+    padding-bottom: 1.25rem;
+    padding-right: 3rem;
+    color: var(--color-ink);
+    max-width: 62ch;
+  }
+}
+
+/* ---------- Transiciones de página (ClientRouter) ---------- */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes page-in-back {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+::view-transition-group(*) {
+  animation-duration: 280ms;
+  animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* ---------- Superficies ---------- */
+@layer components {
+  .surface-blush {
+    background: var(--color-blush);
+  }
+  .surface-sage {
+    background: var(--color-sage-soft);
+  }
+  .surface-dark {
+    background: var(--color-plum-deep);
+    color: var(--color-paper);
+  }
+  /* Sobre ciruela profunda la salvia sí es legible como texto pequeño (5.60:1). */
+  .on-dark .t-eyebrow {
+    color: var(--color-sage);
+  }
+  .on-dark .numeral {
+    color: var(--color-mauve);
+  }
+  .on-dark .link {
+    color: var(--color-paper);
+    text-decoration-color: color-mix(in oklab, var(--color-sage) 80%, transparent);
+  }
+  .on-dark .link:hover {
+    text-decoration-color: var(--color-paper);
+  }
+  .on-dark .btn-ghost {
+    color: var(--color-paper);
+    box-shadow: inset 0 0 0 1px var(--color-mist);
+  }
+  .on-dark .btn-ghost:hover {
+    background: color-mix(in oklab, var(--color-paper) 10%, transparent);
+  }
+
+  /* ---------- CTA principal ---------- */
+  .btn-primary,
+  .btn-light {
+    box-shadow: 0 12px 24px -16px color-mix(in oklab, var(--color-plum-deep) 80%, transparent);
+  }
+  .btn-primary .icon,
+  .btn-light .icon {
+    transition: transform var(--dur-state) var(--ease-out-quart);
+  }
+  .btn-primary:hover .icon,
+  .btn-light:hover .icon {
+    transform: translateX(3px);
+  }
+  .btn-signature {
+    min-height: 3.5rem;
+    padding-inline: 1.75rem;
+    font-size: 1.0625rem;
+  }
+
+  /* ---------- Ramita: filete de salvia con una hoja ---------- */
+  .sprig {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-sage);
+  }
+  .sprig-line {
+    height: 1px;
+    width: 2.75rem;
+    background: currentColor;
+    transform-origin: left center;
+  }
+  .sprig-line:first-child {
+    transform-origin: right center;
+  }
+  .sprig svg {
+    flex: none;
+  }
+  .sprig-center {
+    justify-content: center;
+  }
+
+  /* Encabezado de página interior: banda malva con una hoja grande y su contorno en salvia. */
+  .page-head {
+    position: relative;
+    overflow: clip;
+    isolation: isolate;
+  }
+  .page-head::before,
+  .page-head::after {
+    content: '';
+    position: absolute;
+    display: none;
+    pointer-events: none;
+    aspect-ratio: 1;
+    border-radius: 100% 6px;
+  }
+  /* Desde 1024px: en tablet la hoja cruzaría el texto. */
+  @media (min-width: 64rem) {
+    .page-head::before,
+    .page-head::after {
+      display: block;
+    }
+  }
+  .page-head::after {
+    z-index: -2;
+    right: clamp(-6rem, -2rem - 4vw, 0rem);
+    top: -3rem;
+    width: clamp(16rem, 10rem + 16vw, 26rem);
+    background: var(--color-mauve);
+    opacity: 0.6;
+  }
+  .page-head::before {
+    z-index: -1;
+    right: clamp(-3rem, 1rem - 4vw, 3rem);
+    top: 1.5rem;
+    width: clamp(14rem, 9rem + 14vw, 23rem);
+    border: 1px solid var(--color-sage);
+  }
+
+  /* Numeral en pétalo: el número del paso descansa en un pétalo de papel. */
+  .petal-numeral {
+    display: inline-grid;
+    place-items: center;
+    width: 4.25rem;
+    height: 4.25rem;
+    border-radius: 999px 999px 999px 6px;
+    background: var(--color-paper);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-mauve-deep) 30%, transparent);
+  }
+}
+
+/* ---------- Revelado al hacer scroll ----------
+   Solo se oculta si hay JS (clase .js en <html>, la pone un script inline) y el usuario no pide
+   movimiento reducido. Sin JS o con reduce, todo está visible desde el principio. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition:
+      opacity 700ms var(--ease-out-quart),
+      transform 900ms var(--ease-out-expo);
+    transition-delay: calc(var(--d, 0) * 90ms);
+  }
+  .js [data-reveal='fade'] {
+    transform: none;
+  }
+  .js [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+  /* Los filetes de la ramita crecen hacia la hoja al aparecer su sección. */
+  .js [data-reveal] .sprig-line,
+  .js [data-reveal].sprig .sprig-line {
+    transform: scaleX(0);
+    transition: transform 900ms var(--ease-out-expo) 200ms;
+  }
+  .js [data-reveal].is-in .sprig-line,
+  .js [data-reveal].sprig.is-in .sprig-line {
+    transform: none;
+  }
+  /* Fotos dentro de un bloque revelado: la imagen se asienta desde un leve zoom. Se escala el
+     <picture> y no el <img> para no pisar el zoom de hover de ServiceShowcase. */
+  .js [data-reveal] .frame .frame-media > picture {
+    display: block;
+    height: 100%;
+    transform: scale(1.08);
+    transition: transform 1400ms var(--ease-out-expo);
+    transition-delay: calc(var(--d, 0) * 90ms + 100ms);
+  }
+  .js [data-reveal].is-in .frame .frame-media > picture {
+    transform: none;
+  }
+
+  /* Entrada del hero en la carga (CSS puro). El h1 no se anima en opacidad para no retrasar el LCP. */
+  .hero-in {
+    animation: rise 900ms var(--ease-out-expo) both;
+    animation-delay: calc(var(--d, 0) * 110ms + 80ms);
+  }
+  .hero-leaf-in {
+    animation: leaf-in 1400ms var(--ease-out-expo) both 200ms;
+  }
+  .hero-photo img {
+    animation: settle 1600ms var(--ease-out-expo) both;
+  }
+  /* Una sola vuelta de entrada: un giro infinito no tendría forma de pausarse (WCAG 2.2.2). */
+  .seal-ring {
+    animation: spin 4.5s var(--ease-out-expo) 1 both 300ms;
+    transform-origin: 50% 50%;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+}
+@keyframes leaf-in {
+  from {
+    opacity: 0;
+    transform: translate3d(-16px, 16px, 0) rotate(-4deg);
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.08);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Movimiento reducido: sin animaciones ni transiciones, incluidas las view transitions. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

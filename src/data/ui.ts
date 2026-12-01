@@ -1,0 +1,46 @@
+// Microcopy de interfaz que no está en content.ts (etiquetas, nombres accesibles, páginas de sistema).
+export const ui = {
+  home: 'Inicio',
+  sources: 'Fuentes',
+  educationalNote: 'Información general con fines educativos. No sustituye una consulta médica.',
+  updatedOn: 'Actualizado en noviembre de 2026.',
+  skipLink: 'Saltar al contenido',
+  mainNav: 'Navegación principal',
+  bottomNav: 'Secciones',
+  footerNav: 'Enlaces del sitio',
+  whatsappFab: 'Escribir por WhatsApp',
+  instagram: 'en Instagram',
+  newTab: '(se abre en una pestaña nueva)',
+  backToTreatments: 'Todos los servicios',
+  prevTreatment: 'Anterior',
+  nextTreatment: 'Siguiente',
+  beforeDeciding: 'Antes de decidir',
+  forWho: 'Para quién es',
+  whatToExpect: 'Qué esperar',
+  treatmentFaq: 'Preguntas sobre este servicio',
+  readMore: 'Ver servicio',
+  // Foto de demostración (Unsplash): ajustar el texto a la foto final.
+  heroAlt: 'Mano de una mujer que sostiene una flor rosada, con su rostro desenfocado al fondo',
+  // Foto de stock, no es el consultorio real: reemplazar la foto y ajustar el texto.
+  clinicPhotoAlt: 'Recepción de un consultorio médico, blanca y luminosa, con mostrador y puerta de vidrio',
+  credentials: 'Formación',
+  hours: 'Horario',
+  address: 'Dirección',
+  generalAssessment: 'Consulta general',
+  selectPlaceholder: 'Elige una opción',
+  requiredMark: 'obligatorio',
+  optional: 'opcional',
+  developedBy: 'Sitio desarrollado por Bichitech',
+  // Junto al formulario de /agendar/: Bichitech es la plataforma que recibe las solicitudes.
+  bookingPoweredBy: 'Reservas gestionadas con Bichitech',
+  notFound: {
+    title: 'No encontramos esta página',
+    text: 'Puede que el enlace haya cambiado. Vuelve al inicio o solicita tu cita.',
+    cta: 'Volver al inicio',
+  },
+  offline: {
+    title: 'Sin conexión',
+    text: 'Esta página no está guardada en tu dispositivo. Vuelve a intentarlo cuando tengas conexión, o escríbenos por WhatsApp.',
+    retry: 'Reintentar',
+  },
+};

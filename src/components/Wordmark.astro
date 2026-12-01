@@ -1,0 +1,83 @@
+---
+// Logotipo: monograma (una «A» de dos trazos cuyo travesaño es una hoja) + «Dra. Andrea» en Petrona
+// y «Ginecología y obstetricia» en versalitas. El nombre es texto real (nítido a cualquier tamaño y
+// parte del nombre accesible del enlace); el monograma vive en src/assets/brand/mark.svg.
+import mark from '../assets/brand/mark.svg?raw';
+import { href } from '../lib/url';
+import { site } from '../data/content';
+
+interface Props {
+  tone?: 'dark' | 'light';
+}
+const { tone = 'dark' } = Astro.props;
+---
+<a
+  href={href('/')}
+  class:list={['wordmark press inline-flex min-h-11 items-center no-underline', tone === 'light' && 'is-light']}
+>
+  <span class="wm-mark" aria-hidden="true" set:html={mark} />
+  <span class="wm-type">
+    <span class="wm-name">{site.shortName}</span>
+    <span class="wm-tag">Ginecología y obstetricia</span>
+  </span>
+  <span class="sr-only">, inicio</span>
+</a>
+
+<style>
+  .wordmark {
+    gap: 0.625rem;
+    color: var(--color-plum);
+  }
+  .wm-mark {
+    display: block;
+    width: 2.75rem;
+    flex: none;
+  }
+  .wm-mark :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .wm-type {
+    display: grid;
+    gap: 0.125rem;
+    line-height: 1;
+  }
+  .wm-name {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--color-plum);
+  }
+  .wm-tag {
+    font-size: 0.6875rem; /* 11px: solo como parte del logotipo */
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-sage-ink);
+  }
+  @media (min-width: 64rem) {
+    .wm-mark {
+      width: 3rem;
+    }
+    .wm-name {
+      font-size: 1.625rem;
+    }
+  }
+  /* Sobre fondo oscuro: monograma marfil, hoja salvia clara. */
+  .is-light,
+  .is-light .wm-name {
+    color: var(--color-paper);
+  }
+  .is-light .wm-tag {
+    color: var(--color-sage);
+  }
+  .is-light :global(.mark-leaf) {
+    fill: color-mix(in oklab, var(--color-sage) 30%, transparent);
+    stroke: var(--color-sage);
+  }
+  .is-light :global(.mark-vein) {
+    stroke: var(--color-sage);
+  }
+</style>
