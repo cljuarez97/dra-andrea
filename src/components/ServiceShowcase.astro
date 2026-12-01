@@ -46,7 +46,7 @@ const featuredImg = featured ? treatmentImage(featured.slug) : undefined;
           <div class="mt-8 flex items-start gap-5">
             <span class="numeral text-[clamp(3rem,2.4rem+2.4vw,4.5rem)]" data-n={featured.number} aria-hidden="true"></span>
             <div class="pt-1">
-              <H class="t-h2 text-ink group-hover:text-plum">
+              <H class="t-h2 text-ink group-hover:text-berry">
                 <span class="block" transition:name={`tx-title-${featured.slug}`}>{featured.name}</span>
               </H>
               <p class="t-body mt-3 text-muted">{featured.short}</p>
@@ -68,7 +68,7 @@ const featuredImg = featured ? treatmentImage(featured.slug) : undefined;
           <a href={href(`/servicios/${t.slug}/`)} class="row-link press group grid grid-cols-[auto_1fr_auto] items-start gap-x-4 py-6 no-underline sm:gap-x-6">
             <span class="row-num numeral pt-0.5 text-[2.25rem]" data-n={t.number} aria-hidden="true"></span>
             <div class="min-w-0">
-              <H class="t-h3 text-ink group-hover:text-plum">
+              <H class="t-h3 text-ink group-hover:text-berry">
                 <span class="block" transition:name={`tx-title-${t.slug}`}>{t.name}</span>
               </H>
               <p class="t-small mt-2 text-muted">{t.short}</p>
@@ -99,7 +99,7 @@ const featuredImg = featured ? treatmentImage(featured.slug) : undefined;
   .featured a:hover :global(.zoom img) {
     transform: scale(1.04);
   }
-  /* Pétalo ciruela con flecha sobre la foto destacada: invita al clic sin tapar la imagen. */
+  /* Pétalo frambuesa con flecha sobre la foto destacada: invita al clic sin tapar la imagen. */
   .featured-cta {
     position: absolute;
     right: 1.25rem;
@@ -109,20 +109,20 @@ const featuredImg = featured ? treatmentImage(featured.slug) : undefined;
     width: 3.25rem;
     height: 3.25rem;
     border-radius: 999px 999px 4px 999px;
-    background: var(--color-plum);
+    background: var(--color-raspberry);
     color: var(--color-paper);
     box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-paper) 70%, transparent);
     transition: transform var(--dur-state) var(--ease-out-quart), background-color var(--dur-state) var(--ease-out-quart);
   }
   .featured a:hover .featured-cta {
     transform: translateX(4px);
-    background: var(--color-plum-deep);
+    background: var(--color-berry);
   }
   .featured a:active .featured-cta {
     transform: scale(0.94);
   }
 
-  /* Filas: un velo malva crece desde la izquierda al pasar o presionar (solo transform). */
+  /* Filas: un velo rubor crece desde la izquierda al pasar o presionar (solo transform). */
   .row-link {
     position: relative;
     isolation: isolate;

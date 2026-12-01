@@ -14,41 +14,45 @@ const sharp = astroRequire('sharp');
 const unpackRequire = createRequire(astroRequire.resolve('@capsizecss/unpack'));
 const { create } = await import(unpackRequire.resolve('fontkitten'));
 
+// Mismos valores que los tokens de src/styles/global.css.
 const C = {
-  plum: '#5c2a4f',
-  ivory: '#faf6f1',
-  blush: '#f2e6e9',
-  mauve: '#e2cdd5',
-  ink: '#29232a',
-  muted: '#665a63',
-  sage: '#86a48f',
-  sageInk: '#3d5e4b',
-  sageSoft: '#dde7df',
+  berry: '#7e1d48',
+  raspberry: '#b02a5b',
+  ivory: '#fbf3ea',
+  paper: '#fffaf4',
+  blush: '#f8e2df',
+  rose: '#e9c0c5',
+  ink: '#2b1a22',
+  muted: '#6c5460',
+  gold: '#b8925a',
+  goldLight: '#d9b77e',
 };
 
 // Trazos del monograma (mismos que mark.svg), en una rejilla de 48.
 const A = 'M9.5 42C13 28.5 17.5 16 24 6.5C30.5 16 35 28.5 38.5 42';
 const LEAF = 'M14.5 31C19.5 25.5 27.5 23.5 35 26.5C29.5 31.5 21.5 33 14.5 31Z';
 const VEIN = 'M14.5 31C21 28.6 27.5 27.6 35 26.5';
+const BUD = { cx: 24, cy: 4, r: 1.6 };
 
 /** Monograma en `size` px con origen (x, y). `weight` = grosor del trazo en unidades de la rejilla. */
-function mark({ x, y, size, a, leafFill, leafStroke, weight = 1.75, vein = true }) {
+function mark({ x, y, size, a, leafFill, leafStroke, bud, weight = 1.75, vein = true }) {
   const s = size / 48;
   return `<g transform="translate(${x} ${y}) scale(${s})" fill="none" stroke-linecap="round" stroke-linejoin="round">
     <path d="${A}" stroke="${a}" stroke-width="${weight}"/>
     <path d="${LEAF}" fill="${leafFill}" stroke="${leafStroke}" stroke-width="${weight}"/>
     ${vein ? `<path d="${VEIN}" stroke="${leafStroke}" stroke-width="${weight * 0.55}"/>` : ''}
+    ${bud ? `<circle cx="${BUD.cx}" cy="${BUD.cy}" r="${BUD.r * (weight / 1.75)}" fill="${bud}"/>` : ''}
   </g>`;
 }
 
-/** Icono cuadrado: monograma claro sobre ciruela. `radius` 0 = a sangre (iOS y maskable lo recortan). */
+/** Icono cuadrado: monograma marfil (hoja de rosa antiguo, capullo en oro claro) sobre baya. `radius` 0 = a sangre (iOS y maskable lo recortan). */
 function iconSvg(px, { radius = 0.22, scale = 0.74, weight = 2.4 } = {}) {
   const size = px * scale;
   const offset = (px - size) / 2;
-  // Ópticamente el monograma pesa abajo (la hoja): se sube un poco.
+  // Con el capullo en el vértice el monograma queda alto: se baja un poco para centrarlo ópticamente.
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 ${px} ${px}">
-    <rect width="${px}" height="${px}" rx="${px * radius}" fill="${C.plum}"/>
-    ${mark({ x: offset, y: offset - px * 0.02, size, a: C.ivory, leafFill: C.sageSoft, leafStroke: C.sageSoft, weight, vein: px >= 64 })}
+    <rect width="${px}" height="${px}" rx="${px * radius}" fill="${C.berry}"/>
+    ${mark({ x: offset, y: offset + px * 0.03, size, a: C.ivory, leafFill: C.rose, leafStroke: C.rose, bud: px >= 32 ? C.goldLight : null, weight, vein: px >= 64 })}
   </svg>`;
 }
 
@@ -78,8 +82,8 @@ function ico(images) {
 // ---------- Texto en trazos (imagen OG) ----------
 const fontDir = fromRoot('node_modules/@fontsource-variable/');
 const loadFont = (file) => create(readFileSync(new URL(file, fontDir)));
-const petrona = loadFont('petrona/files/petrona-latin-wght-normal.woff2');
-const petronaItalic = loadFont('petrona/files/petrona-latin-wght-italic.woff2');
+const bodoni = create(readFileSync(fromRoot('node_modules/@fontsource/bodoni-moda/files/bodoni-moda-latin-500-normal.woff2')));
+const bodoniItalic = create(readFileSync(fromRoot('node_modules/@fontsource/bodoni-moda/files/bodoni-moda-latin-400-italic.woff2')));
 const figtree = loadFont('figtree/files/figtree-latin-wght-normal.woff2');
 
 /** Texto → trazos SVG con la línea base en `y`. `tracking` en em. Sin kerning (suficiente a este tamaño). */
@@ -98,18 +102,28 @@ function text(font, str, { x, y, size, fill, tracking = 0 }) {
 function ogSvg() {
   const W = 1200;
   const H = 630;
-  // Panel en forma de hoja a la derecha: esquina superior izquierda e inferior derecha redondeadas.
-  const px = 720;
-  const r = 220;
-  const leafPanel = `M${px + r} 0H${W}V${H}H${px}V${r}A${r} ${r} 0 0 1 ${px + r} 0Z`;
+  // Panel rubor a la derecha con una ventana en arco de rosa antiguo, su contorno en oro desplazado
+  // y el monograma dentro, como en el hero del sitio.
+  const panelX = 700;
+  const ax = 790;
+  const aw = 330;
+  const r = aw / 2;
+  const top = 96;
+  const arch = (x, y, w) => `M${x} ${H + 10}V${y + w / 2}A${w / 2} ${w / 2} 0 0 1 ${x + w} ${y + w / 2}V${H + 10}Z`;
+  // Festón del borde izquierdo del panel: semicírculos de rubor hacia la izquierda.
+  const sr = 9;
+  const scallops = Array.from({ length: Math.ceil(H / (sr * 2)) + 1 }, (_, i) => `<circle cx="${panelX}" cy="${i * sr * 2 + sr}" r="${sr}"/>`).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
     <rect width="${W}" height="${H}" fill="${C.ivory}"/>
-    <path d="${leafPanel}" fill="${C.blush}"/>
-    ${mark({ x: 790, y: 150, size: 330, a: C.plum, leafFill: C.sageSoft, leafStroke: C.sageInk, weight: 1.5 })}
-    <rect x="80" y="150" width="56" height="2" fill="${C.sage}"/>
-    ${text(figtree, 'GINECOLOGÍA Y OBSTETRICIA', { x: 80, y: 206, size: 22, fill: C.sageInk, tracking: 0.14 })}
-    ${text(petrona, 'Clínica Ginecológica', { x: 76, y: 300, size: 66, fill: C.ink })}
-    ${text(petronaItalic, 'Dra. Andrea', { x: 74, y: 400, size: 104, fill: C.plum })}
+    <rect x="${panelX}" width="${W - panelX}" height="${H}" fill="${C.blush}"/>
+    <g fill="${C.blush}">${scallops}</g>
+    <path d="${arch(ax, top, aw)}" fill="${C.rose}"/>
+    <path d="${arch(ax - 16, top - 16, aw)}" fill="none" stroke="${C.gold}" stroke-width="2"/>
+    ${mark({ x: ax + r - 120, y: top + 120, size: 240, a: C.berry, leafFill: C.paper, leafStroke: C.raspberry, bud: C.raspberry, weight: 1.5 })}
+    <rect x="80" y="150" width="56" height="2" fill="${C.gold}"/>
+    ${text(figtree, 'GINECOLOGÍA Y OBSTETRICIA', { x: 80, y: 206, size: 22, fill: C.raspberry, tracking: 0.18 })}
+    ${text(bodoni, 'Clínica Ginecológica', { x: 76, y: 300, size: 60, fill: C.ink })}
+    ${text(bodoniItalic, 'Dra. Andrea', { x: 74, y: 400, size: 104, fill: C.berry })}
     ${text(figtree, 'Ciudad de Guatemala · Atención con cita previa', { x: 80, y: 500, size: 26, fill: C.muted })}
   </svg>`;
 }

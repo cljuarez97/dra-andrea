@@ -46,13 +46,13 @@ const maps = mapsUrl(visit.mapsQuery);
 
         <div>
           <h2 class="t-eyebrow">{ui.hours}</h2>
-          <dl class="mt-4 border-t border-mauve-deep/40">
+          <dl class="mt-4 border-t border-rose-deep/40">
             {
               visit.hours.map((h) => (
-                <div class="grid gap-1 border-b border-mauve-deep/40 py-4 sm:flex sm:items-baseline sm:justify-between sm:gap-6">
+                <div class="grid gap-1 border-b border-rose-deep/40 py-4 sm:flex sm:items-baseline sm:justify-between sm:gap-6">
                   <dt class="font-semibold">{h.day}</dt>
                   <dd class="flex items-center gap-2 sm:text-right">
-                    <Icon name="clock" class="text-sage-ink" />
+                    <Icon name="clock" class="text-raspberry" />
                     <Rich text={h.time} />
                   </dd>
                 </div>
@@ -76,7 +76,7 @@ const maps = mapsUrl(visit.mapsQuery);
                     </li>
                   ) : (
                     <li class="flex min-h-11 items-center gap-1.5">
-                      <Icon name={c.icon} class="text-sage-ink" />
+                      <Icon name={c.icon} class="text-raspberry" />
                       <Rich text={c.value} />
                     </li>
                   ),

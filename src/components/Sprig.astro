@@ -1,6 +1,6 @@
 ---
-// Ramita: filete de salvia que termina en una hoja (la del monograma). Decorativa; con `reveal` el
-// filete crece hacia la hoja al entrar en vista.
+// Ramita: filete de oro viejo que termina en un tallo con hoja y capullo de rosa, dibujado a línea como
+// un grabado. Decorativa; con `reveal` el filete crece hacia el capullo al entrar en vista.
 interface Props {
   align?: 'start' | 'center';
   reveal?: boolean;
@@ -14,9 +14,12 @@ const { align = 'start', reveal = false, class: className } = Astro.props;
   data-reveal={reveal ? 'fade' : undefined}
 >
   <span class="sprig-line"></span>
-  <svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M1 8.5C5 3.5 12.5 1.5 21 3.5C15.5 9 7.5 10.5 1 8.5Z" stroke-width="1.25" />
-    <path d="M1 8.5C8 6.4 14 5 21 3.5" stroke-width="0.9" />
+  <svg width="40" height="19" viewBox="0 0 30 14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1 9.5C7 9.6 13 8.9 19.2 6.4" stroke-width="1" />
+    <path d="M9.5 9.2C10.4 5.8 13.6 4.2 16.4 4.9C15 7.6 12.4 9 9.5 9.2Z" stroke-width="1.1" />
+    <path d="M10.5 8.6C12.4 7.2 14 6.1 16.4 4.9" stroke-width="0.7" />
+    <path class="sprig-bud" d="M19.2 6.4C19.6 2.9 23 1.2 26.6 2.4C27.8 5.6 25.4 8.9 21.9 9C20.3 9 19.4 7.9 19.2 6.4Z" stroke-width="1.1" />
+    <path d="M21.9 9C22.6 6.6 24.2 4.3 26.6 2.4M20.7 4.1C22.4 4.4 23.6 5.4 24.3 6.9" stroke-width="0.7" />
   </svg>
   {align === 'center' && <span class="sprig-line" style="transform-origin:left center"></span>}
 </div>

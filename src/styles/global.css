@@ -1,59 +1,68 @@
 @import 'tailwindcss';
 
 /*
- * Clínica Ginecológica Dra. Andrea — "consulta serena": ciruela como tinta de marca, malva empolvado
- * para superficies, salvia como acento botánico y marfil cálido de fondo. Forma firma: la hoja
- * (esquinas superior izquierda e inferior derecha redondeadas), que repite la hoja del monograma.
+ * Clínica Ginecológica Dra. Andrea — "botica de rosas": un consultorio serio con alma de etiqueta
+ * antigua. Vino-baya como tinta de marca, frambuesa como acento seguro (botones y versalitas), rosa
+ * antiguo y rubor para las bandas, durazno para la banda de preguntas, pergamino cálido de fondo y oro
+ * viejo solo en filetes y ornamentos. Formas: el arco (ventana o camafeo) en fotos y paneles grandes,
+ * la hoja del monograma en miniaturas y pétalos, y un festón (borde ondulado) en las bandas de color.
  *
  * Contraste WCAG 2.x calculado (luminancia relativa). AA: texto normal ≥4.5, grande (≥24px o ≥18.66px
  * en negrita) ≥3, componentes gráficos ≥3.
  *
- * Sobre fondos claros            ivory   card    paper   blush   mauve   sage-soft
- *   ink        #29232A  texto    14.27   12.82   15.01   12.62   10.18   12.11
- *   plum       #5C2A4F  marca    10.28    9.23   10.81    9.09    7.33    8.73
- *   plum-deep  #3B1A32           14.15   12.71   14.88   12.52   10.09   12.01
- *   muted      #665A63  2.º      6.08    5.47    6.40    5.38    4.34*   5.17
- *   sage-ink   #3D5E4B  acento    6.73    6.05    7.08    5.95    4.80    5.71
- *   danger     #A12F2F            6.59    5.92    6.93    5.83    4.70    5.59
- *   success    #2F6B4A            5.87    5.28    6.18    5.20    4.19*   4.99
- *   field      #8B7C87  bordes    3.66    3.29    3.85    3.24    2.61*   3.11   (WCAG 1.4.11, ≥3)
- *   mauve-deep #946680  ornamento 4.36    3.92    4.59    3.86    3.11    3.71   (solo ≥24px o gráfico)
- *   sage       #86A48F  líneas    2.53    2.27    2.66    2.24    1.80    2.15   (solo decorativo)
- *   * No se usa para texto ni bordes sobre `mauve`: ahí solo ink, plum, plum-deep o sage-ink.
+ * Sobre fondos claros                 ivory   card  paper  blush   rose  peach
+ *   ink        #2B1A22  texto      15.01  13.79  15.89  13.30  10.06  13.29
+ *   wine       #4A1631             13.18  12.11  13.95  11.68   8.83  11.67
+ *   berry      #7E1D48  marca       8.86   8.14   9.38   7.85   5.94   7.85
+ *   raspberry  #B02A5B  acento      5.74   5.28   6.08   5.09   3.85*  5.08
+ *   muted      #6C5460  2.º         6.22   5.71   6.58   5.51   4.17*  5.50
+ *   gold-ink   #7A5A26  etiqueta    5.76   5.29   6.10   5.10   3.86*  5.10
+ *   danger     #A3292B              6.57   6.04   6.95   5.82   4.40*  5.82
+ *   success    #2E6A49              5.84   5.36   6.18   5.17   3.91*  5.17
+ *   field      #8F7380  bordes      3.87   3.56   4.10   3.43   2.60*  3.43   (WCAG 1.4.11, ≥3)
+ *   rose-deep  #AD6578  ornamento   3.89   3.58   4.12   3.45   2.61*  3.45   (solo ≥24px o gráfico)
+ *   gold       #B8925A  filetes     2.62   2.41   2.77   2.32   1.76   2.32   (solo decorativo)
+ *   * Sobre `rose` solo texto ink, wine o berry (las versalitas pasan a berry con .on-rose).
  *
- * Sobre fondos oscuros           plum-deep   plum    ink
- *   paper      #FFFCF8            14.88     10.81   15.01
- *   ivory      #FAF6F1            14.15     10.28   14.27
- *   card       #F1E9E6            12.71      9.23   12.82
- *   mist       #CDBFCA  2.º        8.63      6.27    8.70
- *   sage       #86A48F  acento     5.60      4.07*   5.64   (* sobre plum solo ≥24px o gráfico)
- *   sage-soft  #DDE7DF            12.01      8.73   12.11
+ * Sobre fondos oscuros                    wine     berry raspberry       ink
+ *   paper      #FFFAF4                13.95      9.38      6.08     15.89
+ *   ivory      #FBF3EA                13.18      8.86      5.74     15.01
+ *   card       #F6E8E2                12.11      8.14      5.28     13.79
+ *   blush      #F8E2DF                11.68      7.85      5.09     13.30
+ *   mist       #ECD2D9  2.º           10.20      6.86      4.44*    11.61
+ *   gold-light #D9B77E  acento         7.60      5.11      3.31*     8.66
+ *   gold       #B8925A  filetes        5.03      3.38*     2.19      5.73
+ *   rose       #E9C0C5  ornamento      8.83      5.94      3.85*    10.06
+ *   * Sobre raspberry solo texto paper, ivory, card o blush; gold sobre berry solo decorativo.
  *
- * Botones: paper sobre plum 10.81 · plum-deep sobre paper 14.88. Anillo de foco plum sobre claros
- * (≥7.3) y paper sobre oscuros (≥10.8).
+ * Botones: paper sobre raspberry 6.08 (hover berry 9.38) · wine sobre paper 13.95. Seleccionado en
+ * /agendar/: raspberry o berry frente a card sin seleccionar 5.28 / 8.14 (≥3). Anillo de foco berry
+ * sobre claros (≥5.9) y paper sobre oscuros (≥9.3).
  */
 @theme {
   --color-*: initial;
-  --color-plum: #5c2a4f;
-  --color-plum-deep: #3b1a32;
-  --color-mauve: #e2cdd5;
-  --color-mauve-deep: #946680;
-  --color-blush: #f2e6e9;
-  --color-sage: #86a48f;
-  --color-sage-ink: #3d5e4b;
-  --color-sage-soft: #dde7df;
-  --color-ivory: #faf6f1;
-  --color-card: #f1e9e6;
-  --color-paper: #fffcf8;
-  --color-ink: #29232a;
-  --color-muted: #665a63;
-  --color-field: #8b7c87;
-  --color-mist: #cdbfca;
-  --color-line: #e5d9dc;
-  --color-danger: #a12f2f;
-  --color-success: #2f6b4a;
+  --color-berry: #7e1d48;
+  --color-wine: #4a1631;
+  --color-raspberry: #b02a5b;
+  --color-rose: #e9c0c5;
+  --color-rose-deep: #ad6578;
+  --color-blush: #f8e2df;
+  --color-peach: #f8e3d3;
+  --color-gold: #b8925a;
+  --color-gold-light: #d9b77e;
+  --color-gold-ink: #7a5a26;
+  --color-ivory: #fbf3ea;
+  --color-card: #f6e8e2;
+  --color-paper: #fffaf4;
+  --color-ink: #2b1a22;
+  --color-muted: #6c5460;
+  --color-field: #8f7380;
+  --color-mist: #ecd2d9;
+  --color-line: #ead6d2;
+  --color-danger: #a3292b;
+  --color-success: #2e6a49;
 
-  --font-serif: 'Petrona Variable', 'Petrona Fallback', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Bodoni Moda', 'Bodoni Moda Fallback', Didot, 'Bodoni 72', Georgia, serif;
   --font-sans: 'Figtree Variable', 'Figtree Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
@@ -65,9 +74,13 @@
   --gutter: clamp(1.25rem, 0.8rem + 2.2vw, 2.5rem);
   --section: clamp(4rem, 3rem + 5vw, 8rem);
   --bottom-bar: calc(4rem + env(safe-area-inset-bottom, 0px));
-  /* Forma firma: hoja. Radio grande en dos esquinas opuestas, pequeño en las otras dos. */
+  /* Hoja (la del monograma): radio grande en dos esquinas opuestas, pequeño en las otras dos. */
   --leaf: clamp(2rem, 1.2rem + 3.5vw, 4.5rem);
   --leaf-sm: 6px;
+  /* Arco (ventana antigua, camafeo): medio círculo arriba, esquinas casi rectas abajo. Fotos y paneles. */
+  --arch: 999px 999px var(--leaf-sm) var(--leaf-sm);
+  /* Festón: radio de cada onda del borde de las bandas de color. */
+  --scallop: 9px;
   --radius-field: 10px;
   --dur-press: 120ms;
   --dur-state: 240ms;
@@ -101,15 +114,15 @@
     }
   }
   ::selection {
-    background: var(--color-plum);
+    background: var(--color-berry);
     color: var(--color-paper);
   }
   :focus-visible {
-    outline: 2px solid var(--color-plum);
+    outline: 2px solid var(--color-berry);
     outline-offset: 3px;
     border-radius: 4px;
   }
-  /* Sobre ciruela o tinta el anillo ciruela desaparece. */
+  /* Sobre vino, baya o tinta el anillo baya desaparece. */
   .on-dark :focus-visible {
     outline-color: var(--color-paper);
   }
@@ -140,15 +153,17 @@
 }
 
 /* ---------- Tipografía ----------
-   Petrona (serif humanista, trazo caligráfico suave) para titulares; Figtree para lectura e interfaz.
-   Escala con razón ≈1.25-1.5 entre pasos; titulares fluidos, cuerpo fijo. */
+   Bodoni Moda (didona de alto contraste, la de las etiquetas de perfumería y las revistas de los
+   años cincuenta) para titulares, con su itálica como acento; Figtree para lectura e interfaz. Solo dos
+   archivos estáticos de Bodoni (500 normal y 400 itálica). Escala con razón ≈1.25-1.5 entre pasos;
+   titulares fluidos, cuerpo fijo. */
 @layer components {
   .t-display {
     font-family: var(--font-serif);
     font-weight: 500;
     font-size: clamp(2.5rem, 1.85rem + 3.3vw, 4.5rem);
     line-height: 1.04;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.015em;
   }
   .t-h2 {
     font-family: var(--font-serif);
@@ -172,13 +187,17 @@
   .t-body {
     max-width: 62ch;
   }
+  /* Versalitas de etiqueta antigua: espaciadas, en frambuesa. */
   .t-eyebrow {
     font-size: 0.8125rem; /* 13px */
     font-weight: 600;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     line-height: 1.4;
-    color: var(--color-sage-ink);
+    color: var(--color-raspberry);
+  }
+  .on-rose .t-eyebrow {
+    color: var(--color-berry);
   }
   .t-small {
     font-size: 0.9375rem;
@@ -188,13 +207,13 @@
     font-style: italic;
     font-weight: 400;
   }
-  /* Numerales: Petrona itálica en malva, decorativos (aria-hidden). El texto va en data-n y se pinta
+  /* Numerales: Bodoni itálica en rosa antiguo, decorativos (aria-hidden). El texto va en data-n y se pinta
      con ::before: es ornamento, no contenido, así que no entra en el árbol de accesibilidad. */
   .numeral {
     font-family: var(--font-serif);
     font-style: italic;
     font-weight: 400;
-    color: var(--color-mauve-deep);
+    color: var(--color-rose-deep);
     line-height: 1;
     font-variant-numeric: lining-nums;
   }
@@ -208,7 +227,7 @@
     color: var(--color-muted);
     font-style: italic;
     font-size: 0.92em;
-    text-decoration: underline dotted color-mix(in oklab, var(--color-sage-ink) 60%, transparent);
+    text-decoration: underline dotted color-mix(in oklab, var(--color-raspberry) 60%, transparent);
     text-underline-offset: 0.2em;
   }
   .on-dark .pending {
@@ -251,25 +270,25 @@
       color var(--dur-state) var(--ease-out-quart);
   }
   .btn-primary {
-    background: var(--color-plum);
+    background: var(--color-raspberry);
     color: var(--color-paper);
   }
   .btn-primary:hover {
-    background: var(--color-plum-deep);
+    background: var(--color-berry);
   }
   .btn-ghost {
-    color: var(--color-plum);
-    box-shadow: inset 0 0 0 1px var(--color-plum);
+    color: var(--color-berry);
+    box-shadow: inset 0 0 0 1px var(--color-berry);
   }
   .btn-ghost:hover {
-    background: color-mix(in oklab, var(--color-plum) 7%, transparent);
+    background: color-mix(in oklab, var(--color-berry) 7%, transparent);
   }
   .btn-light {
     background: var(--color-paper);
-    color: var(--color-plum-deep);
+    color: var(--color-wine);
   }
   .btn-light:hover {
-    background: var(--color-sage-soft);
+    background: var(--color-blush);
   }
   .btn[disabled],
   .btn[aria-disabled='true'] {
@@ -282,11 +301,11 @@
     gap: 0.375rem;
     min-height: 2.75rem;
     font-weight: 600;
-    color: var(--color-plum);
+    color: var(--color-berry);
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.3em;
-    text-decoration-color: color-mix(in oklab, var(--color-plum) 35%, transparent);
+    text-decoration-color: color-mix(in oklab, var(--color-berry) 35%, transparent);
     transition: text-decoration-color var(--dur-state) var(--ease-out-quart);
   }
   .link:hover {
@@ -312,7 +331,7 @@
     flex: none;
   }
 
-  /* ---------- Foto en hoja ---------- */
+  /* ---------- Foto en arco ---------- */
   .frame {
     position: relative;
   }
@@ -320,7 +339,7 @@
     display: block;
     aspect-ratio: var(--ratio, auto);
     overflow: hidden;
-    border-radius: var(--leaf) var(--leaf-sm);
+    border-radius: var(--arch);
     background: var(--color-card);
   }
   .frame-media img {
@@ -373,8 +392,8 @@
   }
   .field:focus-visible {
     outline: none;
-    border-color: var(--color-plum);
-    box-shadow: 0 0 0 1px var(--color-plum), 0 0 0 4px color-mix(in oklab, var(--color-plum) 18%, transparent);
+    border-color: var(--color-berry);
+    box-shadow: 0 0 0 1px var(--color-berry), 0 0 0 4px color-mix(in oklab, var(--color-berry) 18%, transparent);
   }
   .field[aria-invalid='true'] {
     border-color: var(--color-danger);
@@ -383,7 +402,7 @@
   select.field {
     appearance: none;
     padding-right: 2.75rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%235C2A4F' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%237E1D48' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 0.875rem center;
   }
@@ -454,7 +473,7 @@
     display: none;
   }
   .faq-item summary:hover {
-    color: var(--color-plum);
+    color: var(--color-berry);
   }
   /* Botón en forma de pétalo: la esquina recta apunta al texto. */
   .faq-icon {
@@ -464,7 +483,7 @@
     height: 2.25rem;
     flex: none;
     border-radius: 999px 999px 999px 4px;
-    color: var(--color-plum);
+    color: var(--color-berry);
     box-shadow: inset 0 0 0 1px var(--color-field);
     transition:
       background-color var(--dur-state) var(--ease-out-quart),
@@ -474,7 +493,7 @@
     transition: transform var(--dur-state) var(--ease-out-quart);
   }
   .faq-item[open] .faq-icon {
-    background: var(--color-plum);
+    background: var(--color-berry);
     color: var(--color-paper);
     box-shadow: none;
   }
@@ -488,10 +507,11 @@
     animation: details-in 240ms var(--ease-out-quart);
   }
   .faq-item:not([open]) summary:hover .faq-icon {
-    background: color-mix(in oklab, var(--color-plum) 8%, transparent);
+    background: color-mix(in oklab, var(--color-berry) 8%, transparent);
   }
-  .on-blush .faq-item {
-    border-color: color-mix(in oklab, var(--color-mauve-deep) 35%, transparent);
+  .on-blush .faq-item,
+  .on-rose .faq-item {
+    border-color: color-mix(in oklab, var(--color-rose-deep) 45%, transparent);
   }
   .faq-body > div {
     padding-bottom: 1.25rem;
@@ -526,26 +546,68 @@
 
 /* ---------- Superficies ---------- */
 @layer components {
+  /* background-color (no el atajo) para que convivan con el festón y el damasco de abajo. */
   .surface-blush {
-    background: var(--color-blush);
+    background-color: var(--color-blush);
   }
-  .surface-sage {
-    background: var(--color-sage-soft);
+  .surface-rose {
+    background-color: var(--color-rose);
+  }
+  .surface-peach {
+    background-color: var(--color-peach);
   }
   .surface-dark {
-    background: var(--color-plum-deep);
+    background-color: var(--color-wine);
     color: var(--color-paper);
   }
-  /* Sobre ciruela profunda la salvia sí es legible como texto pequeño (5.60:1). */
+  .surface-berry {
+    background-color: var(--color-berry);
+    color: var(--color-paper);
+  }
+  /* Damasco: una flor de cuatro pétalos en oro viejo, muy tenue, repetida sobre el vino. Es fondo
+     pintado una sola vez (sin animar ni fijar), así que no cuesta nada al hacer scroll. */
+  .surface-damask {
+    --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72' fill='none' stroke='%23D9B77E' stroke-opacity='.12' stroke-width='1'%3E%3Cpath d='M36 22c4 5 4 9 0 13-4-4-4-8 0-13ZM36 50c-4-5-4-9 0-13 4 4 4 8 0 13ZM22 36c5-4 9-4 13 0-4 4-8 4-13 0ZM50 36c-5 4-9 4-13 0 4-4 8-4 13 0Z'/%3E%3Ccircle cx='36' cy='36' r='1.6'/%3E%3Cpath d='M0 4v-8M4 0h-8M72 4v-8M68 0h8M0 68v8M4 72h-8M72 68v8M68 72h8' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-image: var(--pattern);
+  }
+
+  /* Festón: el borde de la banda de color se ondula como el papel de una caja de confitería antigua.
+     Son dos degradados radiales en fila (uno arriba, otro abajo) pintados con el color de la sección
+     vecina; no hay elementos extra ni capas que muevan el layout. */
+  .scallop {
+    --scallop-top: var(--color-ivory);
+    --scallop-bottom: var(--color-ivory);
+    background-image:
+      radial-gradient(circle var(--scallop) at 50% 100%, transparent calc(var(--scallop) - 0.75px), var(--scallop-top) var(--scallop)),
+      radial-gradient(circle var(--scallop) at 50% 0, transparent calc(var(--scallop) - 0.75px), var(--scallop-bottom) var(--scallop)),
+      var(--pattern, none);
+    background-size:
+      calc(var(--scallop) * 2) var(--scallop),
+      calc(var(--scallop) * 2) var(--scallop),
+      auto;
+    background-position:
+      top center,
+      bottom center,
+      center;
+    background-repeat: repeat-x, repeat-x, repeat;
+  }
+  .scallop-no-top {
+    --scallop-top: transparent;
+  }
+  .scallop-no-bottom {
+    --scallop-bottom: transparent;
+  }
+
+  /* Sobre vino o baya, el acento pequeño pasa a oro claro (7.60 / 5.11). */
   .on-dark .t-eyebrow {
-    color: var(--color-sage);
+    color: var(--color-gold-light);
   }
   .on-dark .numeral {
-    color: var(--color-mauve);
+    color: var(--color-rose);
   }
   .on-dark .link {
     color: var(--color-paper);
-    text-decoration-color: color-mix(in oklab, var(--color-sage) 80%, transparent);
+    text-decoration-color: color-mix(in oklab, var(--color-gold-light) 80%, transparent);
   }
   .on-dark .link:hover {
     text-decoration-color: var(--color-paper);
@@ -557,11 +619,14 @@
   .on-dark .btn-ghost:hover {
     background: color-mix(in oklab, var(--color-paper) 10%, transparent);
   }
+  .on-rose .link {
+    color: var(--color-berry);
+  }
 
   /* ---------- CTA principal ---------- */
   .btn-primary,
   .btn-light {
-    box-shadow: 0 12px 24px -16px color-mix(in oklab, var(--color-plum-deep) 80%, transparent);
+    box-shadow: 0 12px 24px -16px color-mix(in oklab, var(--color-wine) 80%, transparent);
   }
   .btn-primary .icon,
   .btn-light .icon {
@@ -577,12 +642,12 @@
     font-size: 1.0625rem;
   }
 
-  /* ---------- Ramita: filete de salvia con una hoja ---------- */
+  /* ---------- Ramita: filete de oro viejo con un capullo grabado ---------- */
   .sprig {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    color: var(--color-sage);
+    color: var(--color-gold);
   }
   .sprig-line {
     height: 1px;
@@ -596,11 +661,14 @@
   .sprig svg {
     flex: none;
   }
+  .sprig .sprig-bud {
+    fill: var(--color-rose);
+  }
   .sprig-center {
     justify-content: center;
   }
 
-  /* Encabezado de página interior: banda malva con una hoja grande y su contorno en salvia. */
+  /* Encabezado de página interior: banda rubor con un arco de rosa antiguo y su contorno en oro. */
   .page-head {
     position: relative;
     overflow: clip;
@@ -612,10 +680,10 @@
     position: absolute;
     display: none;
     pointer-events: none;
-    aspect-ratio: 1;
-    border-radius: 100% 6px;
+    aspect-ratio: 3 / 4;
+    border-radius: var(--arch);
   }
-  /* Desde 1024px: en tablet la hoja cruzaría el texto. */
+  /* Desde 1024px: en tablet el arco cruzaría el texto. */
   @media (min-width: 64rem) {
     .page-head::before,
     .page-head::after {
@@ -625,20 +693,23 @@
   .page-head::after {
     z-index: -2;
     right: clamp(-6rem, -2rem - 4vw, 0rem);
-    top: -3rem;
-    width: clamp(16rem, 10rem + 16vw, 26rem);
-    background: var(--color-mauve);
-    opacity: 0.6;
+    top: 2.5rem;
+    width: clamp(14rem, 9rem + 13vw, 22rem);
+    /* Termina antes del festón: dentro de isolation se pintaría encima de sus ondas. */
+    max-height: calc(100% - 2.5rem - var(--scallop, 0px));
+    background: var(--color-rose);
   }
   .page-head::before {
     z-index: -1;
     right: clamp(-3rem, 1rem - 4vw, 3rem);
-    top: 1.5rem;
-    width: clamp(14rem, 9rem + 14vw, 23rem);
-    border: 1px solid var(--color-sage);
+    top: 1.25rem;
+    width: clamp(14rem, 9rem + 13vw, 22rem);
+    max-height: calc(100% - 1.25rem - var(--scallop, 0px));
+    border: 1px solid var(--color-gold);
+    border-bottom: 0;
   }
 
-  /* Numeral en pétalo: el número del paso descansa en un pétalo de papel. */
+  /* Numeral en pétalo: el número del paso (Bodoni itálica) descansa en un pétalo de papel. */
   .petal-numeral {
     display: inline-grid;
     place-items: center;
@@ -646,7 +717,7 @@
     height: 4.25rem;
     border-radius: 999px 999px 999px 6px;
     background: var(--color-paper);
-    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-mauve-deep) 30%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-gold) 70%, transparent);
   }
 }
 
@@ -669,7 +740,7 @@
     opacity: 1;
     transform: none;
   }
-  /* Los filetes de la ramita crecen hacia la hoja al aparecer su sección. */
+  /* Los filetes de la ramita crecen hacia el capullo al aparecer su sección. */
   .js [data-reveal] .sprig-line,
   .js [data-reveal].sprig .sprig-line {
     transform: scaleX(0);
