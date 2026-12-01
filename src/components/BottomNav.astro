@@ -85,7 +85,7 @@ const ctaHref = nav[nav.length - 1]!.href;
     background: var(--color-paper);
     border-top: 1px solid var(--color-line);
     padding-bottom: env(safe-area-inset-bottom, 0px);
-    box-shadow: 0 -8px 24px -18px color-mix(in oklab, var(--color-plum-deep) 45%, transparent);
+    box-shadow: 0 -8px 24px -18px color-mix(in oklab, var(--color-wine) 45%, transparent);
   }
   .bn-track {
     --pad: 0.25rem;
@@ -115,6 +115,18 @@ const ctaHref = nav[nav.length - 1]!.href;
       transform 320ms var(--ease-out-expo),
       opacity var(--dur-state) var(--ease-out-quart);
   }
+  /* La píldora sola apenas contrasta con la barra: una marca berry (8.86 sobre paper) señala la página actual. */
+  .bn-pill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 1.75rem;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+    background: var(--color-berry);
+    transform: translateX(-50%);
+  }
   .bn-track[data-has-active='false'] .bn-pill {
     opacity: 0;
   }
@@ -138,10 +150,10 @@ const ctaHref = nav[nav.length - 1]!.href;
     border-radius: 0.875rem;
   }
   .bn-item[aria-current] {
-    color: var(--color-plum);
+    color: var(--color-berry);
   }
   .bn-item[aria-current] .bn-label {
-    font-weight: 600;
+    font-weight: 700;
   }
   .bn-icon {
     display: grid;
@@ -151,18 +163,18 @@ const ctaHref = nav[nav.length - 1]!.href;
     border-radius: 999px;
   }
   .bn-label {
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 500;
     line-height: 1.2;
     letter-spacing: 0;
     white-space: nowrap;
   }
-  /* "Agendar" siempre destacado en ciruela. */
+  /* "Agendar" siempre destacado: pétalo frambuesa (paper encima, 6.08). */
   .bn-cta {
-    color: var(--color-plum);
+    color: var(--color-berry);
   }
   .bn-cta .bn-icon {
-    background: var(--color-plum);
+    background: var(--color-raspberry);
     color: var(--color-paper);
   }
   .bn-cta .bn-label {

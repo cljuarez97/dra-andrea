@@ -35,14 +35,14 @@ const bio = site.doctor.bioLong.filter((para) => isPublishable(para, isProd));
 const credentials = site.doctor.credentials.filter((c) => isPublishable(c, isProd));
 ---
 <BaseLayout schema={({ root, url }) => [faqNode(url), treatmentListNode(root, url)]}>
-  <!-- Hero: texto a la izquierda; a la derecha la foto en forma de hoja sobre un panel malva. -->
+  <!-- Hero: texto a la izquierda; a la derecha la foto en arco sobre un panel rubor, con el sello. -->
   <section class="hero relative isolate overflow-clip">
     <div class="container-x grid items-center gap-x-12 gap-y-14 pt-4 pb-[var(--section)] lg:grid-cols-12 lg:pt-10">
       <div class="lg:col-span-7">
         <p class="t-eyebrow hero-in max-sm:hidden" style="--d:0">{home.eyebrow}</p>
         <Sprig class="hero-in mt-4 max-sm:hidden" />
         <h1 class="t-hero max-w-[14ch] text-ink sm:mt-5">
-          {h1Before}{h1Accent && <em class="t-accent text-plum">{h1Accent}</em>}{h1After}
+          {h1Before}{h1Accent && <em class="t-accent text-raspberry">{h1Accent}</em>}{h1After}
         </h1>
         <p class="t-lead hero-in mt-6 max-w-[40ch] text-ink/85" style="--d:1">{home.lead}</p>
         <div class="hero-in mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center" style="--d:2">
@@ -57,7 +57,7 @@ const credentials = site.doctor.credentials.filter((c) => isPublishable(c, isPro
           </a>
         </div>
         <p class="hero-in t-small mt-6 flex items-start gap-2 text-muted" style="--d:3">
-          <Icon name="map-pin" class="text-sage-ink" />
+          <Icon name="map-pin" class="text-raspberry" />
           <span>{home.location}</span>
         </p>
       </div>
@@ -81,7 +81,7 @@ const credentials = site.doctor.credentials.filter((c) => isPublishable(c, isPro
         </div>
         <Seal text={site.tagline} class="hero-seal" />
         </div>
-        <figcaption class="hero-in mt-10 text-center font-serif text-2xl text-balance text-plum italic" style="--d:4">{site.tagline}</figcaption>
+        <figcaption class="hero-in mt-10 text-center font-serif text-2xl text-balance text-berry italic" style="--d:4">{site.tagline}</figcaption>
       </figure>
     </div>
   </section>
@@ -104,15 +104,16 @@ const credentials = site.doctor.credentials.filter((c) => isPublishable(c, isPro
     </div>
   </section>
 
-  <!-- Cómo trabajamos: banda malva, cuatro principios en pétalos (2×2 en tablet, 4 columnas en escritorio). -->
-  <section class="section surface-blush on-blush" aria-labelledby="approach-title">
+  <!-- Cómo trabajamos: banda de rosa antiguo festoneada, cuatro principios en pétalos (2×2 en tablet,
+       4 columnas en escritorio). -->
+  <section class="section surface-rose on-rose scallop" aria-labelledby="approach-title">
     <div class="container-x">
       <div class="grid gap-6 lg:grid-cols-12 lg:items-end" data-reveal>
         <div class="lg:col-span-6">
           <Sprig reveal />
           <h2 id="approach-title" class="t-h2 mt-5">{home.approach.title}</h2>
         </div>
-        <p class="t-lead text-plum-deep lg:col-span-6 lg:pb-1">{home.approach.intro}</p>
+        <p class="t-lead text-wine lg:col-span-6 lg:pb-1">{home.approach.intro}</p>
       </div>
       <ol class="steps mt-10 grid gap-7 md:mt-14 md:grid-cols-2 md:gap-x-8 md:gap-y-14 lg:mt-20 lg:grid-cols-4" role="list">
         {
@@ -130,14 +131,14 @@ const credentials = site.doctor.credentials.filter((c) => isPublishable(c, isPro
     </div>
   </section>
 
-  <!-- Cómo es tu atención: un filete de salvia recorre los seis pasos y termina en el monograma.
+  <!-- Cómo es tu atención: un filete de oro viejo recorre los seis pasos y termina en el monograma.
        En escritorio la columna izquierda (foto y CTA) queda fija mientras se leen. -->
   <section class="section diff" aria-labelledby="diff-title">
     <div class="container-x diff-grid">
       <div class="diff-head" data-reveal>
         <Sprig reveal />
         <h2 id="diff-title" class="t-h2 diff-title mt-5">
-          {diffBefore}{diffAccent && <em class="t-accent text-plum">{diffAccent}</em>}{diffAfter}
+          {diffBefore}{diffAccent && <em class="t-accent text-raspberry">{diffAccent}</em>}{diffAfter}
         </h2>
         <p class="t-lead mt-6 text-ink/85">{home.difference.intro}</p>
       </div>
@@ -189,8 +190,8 @@ const credentials = site.doctor.credentials.filter((c) => isPublishable(c, isPro
     </div>
   </section>
 
-  <!-- Quién te atiende: la sección oscura del ritmo, en ciruela profunda. -->
-  <section id="equipo" class="section doctor surface-dark on-dark relative isolate overflow-clip" aria-labelledby="doctor-title">
+  <!-- Quién te atiende: la sección oscura del ritmo, en vino con damasco y festón (abajo, hacia el durazno). -->
+  <section id="equipo" class="section doctor surface-dark surface-damask scallop on-dark relative isolate overflow-clip" style="--scallop-bottom:var(--color-peach)" aria-labelledby="doctor-title">
     <div class="container-x grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
       <div class="mx-auto w-full max-w-[22rem] lg:col-span-5 lg:max-w-none" data-reveal>
         <!-- PROVISIONAL: foto de stock de una recepción, no es la clínica ni la doctora. -->
@@ -249,14 +250,14 @@ const credentials = site.doctor.credentials.filter((c) => isPublishable(c, isPro
     </div>
   </section>
 
-  <!-- Preguntas frecuentes, sobre salvia suave. -->
-  <section class="section surface-sage" aria-labelledby="faq-title">
+  <!-- Preguntas frecuentes, sobre durazno. -->
+  <section class="section surface-peach" aria-labelledby="faq-title">
     <div class="container-x grid gap-10 lg:grid-cols-12">
       <div class="lg:col-span-4" data-reveal>
         <Sprig reveal />
         <h2 id="faq-title" class="t-h2 mt-5">{home.faqTeaser.title}</h2>
       </div>
-      <div class="faq-on-sage lg:col-span-8" data-reveal style="--d:1">
+      <div class="faq-on-peach lg:col-span-8" data-reveal style="--d:1">
         <FaqList items={faq} />
       </div>
     </div>
@@ -266,7 +267,7 @@ const credentials = site.doctor.credentials.filter((c) => isPublishable(c, isPro
 </BaseLayout>
 
 <style>
-  /* Panel malva que sangra hasta el borde derecho, con la esquina en hoja. */
+  /* Panel rubor que sangra hasta el borde derecho, coronado por un arco. */
   .hero::before {
     content: '';
     position: absolute;
@@ -280,7 +281,7 @@ const credentials = site.doctor.credentials.filter((c) => isPublishable(c, isPro
       inset: 2.5rem 0 3rem auto;
       width: 34%;
       height: auto;
-      border-radius: 14rem 0 0 6px;
+      border-radius: 14rem 0 0 var(--leaf-sm);
     }
   }
   .t-hero {
@@ -288,14 +289,14 @@ const credentials = site.doctor.credentials.filter((c) => isPublishable(c, isPro
     font-weight: 500;
     /* También limitado por el alto: en pantallas bajas los botones siguen a la vista. */
     font-size: clamp(2.375rem, min(1.9rem + 4.2vw, 10.5vh), 5rem);
-    line-height: 1.02;
-    letter-spacing: -0.025em;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
   }
   .btn-tall {
     min-height: 3.5rem;
   }
 
-  /* Foto en hoja grande, con una hoja malva detrás y su contorno de salvia desplazado. */
+  /* Foto en arco (ventana antigua), con un arco de rosa antiguo detrás y su contorno en oro desplazado. */
   .hero-media {
     position: relative;
     isolation: isolate;
@@ -303,7 +304,7 @@ const credentials = site.doctor.credentials.filter((c) => isPublishable(c, isPro
   .hero-photo {
     position: relative;
     overflow: hidden;
-    border-radius: clamp(5rem, 3rem + 8vw, 10rem) 8px;
+    border-radius: var(--arch);
     background: var(--color-card);
   }
   .hero-photo :global(img) {
@@ -317,16 +318,16 @@ const credentials = site.doctor.credentials.filter((c) => isPublishable(c, isPro
   .hero-outline {
     position: absolute;
     z-index: -1;
-    border-radius: clamp(5rem, 3rem + 8vw, 10rem) 8px;
+    border-radius: var(--arch);
     pointer-events: none;
   }
   .hero-backdrop {
-    inset: 10% -9% 16% 16%;
-    background: var(--color-mauve);
+    inset: 12% -9% -5% 18%;
+    background: var(--color-rose);
   }
   .hero-outline {
     inset: -0.875rem 0.875rem 0.875rem -0.875rem;
-    border: 1px solid var(--color-sage);
+    border: 1px solid var(--color-gold);
   }
   .hero-figure :global(.hero-seal) {
     position: absolute;
@@ -340,7 +341,7 @@ const credentials = site.doctor.credentials.filter((c) => isPublishable(c, isPro
     }
   }
 
-  /* Pasos: en tablet/escritorio un filete de salvia une cada pétalo con el siguiente de su fila
+  /* Pasos: en tablet/escritorio un filete de oro viejo une cada pétalo con el siguiente de su fila
      (2×2 en tablet: solo los impares; 4 columnas: todos menos el último). Se dibuja al aparecer. */
   .step {
     position: relative;
@@ -372,7 +373,7 @@ const credentials = site.doctor.credentials.filter((c) => isPublishable(c, isPro
       right: -1.5rem;
       top: 2.125rem;
       height: 1px;
-      background: var(--color-sage);
+      background: var(--color-gold);
       transform-origin: left center;
     }
     .step:nth-child(2n)::after {
@@ -397,7 +398,7 @@ const credentials = site.doctor.credentials.filter((c) => isPublishable(c, isPro
     }
   }
 
-  /* Hoja grande en contorno, en la esquina de la sección oscura. Solo en escritorio: en móvil
+  /* Arco grande en contorno de oro, en la esquina de la sección oscura. Solo en escritorio: en móvil
      cruzaría el texto. */
   .doctor::before {
     display: none;
@@ -406,10 +407,10 @@ const credentials = site.doctor.credentials.filter((c) => isPublishable(c, isPro
     z-index: -1;
     left: -9rem;
     bottom: -12rem;
-    width: 30rem;
-    aspect-ratio: 1;
-    border: 1px solid color-mix(in oklab, var(--color-sage) 45%, transparent);
-    border-radius: 100% 6px;
+    width: 26rem;
+    aspect-ratio: 3 / 4;
+    border: 1px solid color-mix(in oklab, var(--color-gold) 55%, transparent);
+    border-radius: var(--arch);
     pointer-events: none;
   }
   @media (min-width: 64rem) {
@@ -422,7 +423,7 @@ const credentials = site.doctor.credentials.filter((c) => isPublishable(c, isPro
     width: 0.875rem;
     height: 0.45rem;
     border-radius: 100% 2px;
-    background: var(--color-sage);
+    background: var(--color-gold);
   }
   .more summary {
     list-style: none;
@@ -439,9 +440,9 @@ const credentials = site.doctor.credentials.filter((c) => isPublishable(c, isPro
     transform: rotate(45deg);
   }
 
-  /* Sobre salvia, los filetes del FAQ toman el verde del acento. */
-  .faq-on-sage :global(.faq-item) {
-    border-color: color-mix(in oklab, var(--color-sage-ink) 30%, transparent);
+  /* Sobre durazno, los filetes del FAQ toman el oro viejo. */
+  .faq-on-peach :global(.faq-item) {
+    border-color: color-mix(in oklab, var(--color-gold) 70%, transparent);
   }
 
   /* ---------- Cómo es tu atención ---------- */
@@ -501,7 +502,7 @@ const credentials = site.doctor.credentials.filter((c) => isPublishable(c, isPro
     }
   }
 
-  /* Lista: icono en pétalo de papel sobre el filete de salvia, texto a la derecha. El separador va
+  /* Lista: icono en pétalo de papel sobre el filete de oro viejo, texto a la derecha. El separador va
      bajo el texto, no bajo el icono, para no cruzar el filete. */
   .diff-track {
     --disc: 2.75rem;
@@ -513,7 +514,7 @@ const credentials = site.doctor.credentials.filter((c) => isPublishable(c, isPro
     top: calc(var(--disc) / 2);
     bottom: 2.5rem;
     width: 1px;
-    background: var(--color-sage);
+    background: var(--color-gold);
     transform-origin: top center;
   }
   .diff-item {
@@ -532,8 +533,8 @@ const credentials = site.doctor.credentials.filter((c) => isPublishable(c, isPro
     height: var(--disc);
     border-radius: 999px 999px 999px 4px;
     background: var(--color-paper);
-    color: var(--color-plum);
-    box-shadow: inset 0 0 0 1px var(--color-field);
+    color: var(--color-raspberry);
+    box-shadow: inset 0 0 0 1px var(--color-gold);
   }
   .diff-copy {
     display: grid;
@@ -571,7 +572,7 @@ const credentials = site.doctor.credentials.filter((c) => isPublishable(c, isPro
     display: block;
     width: var(--disc);
     margin-top: 1.25rem;
-    color: var(--color-plum);
+    color: var(--color-berry);
   }
   .diff-end :global(svg) {
     display: block;

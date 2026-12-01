@@ -76,7 +76,7 @@ const facts = t.facts.filter((f) => isPublishable(f.value, import.meta.env.PROD)
     <!-- Datos clave: sin ningún dato confirmado, la franja no se muestra. -->
     {
       facts.length > 0 && (
-        <div class="surface-dark on-dark">
+        <div class="surface-dark surface-damask on-dark">
           <dl class="container-x grid divide-paper/15 sm:grid-cols-3 sm:divide-x max-sm:divide-y" data-reveal>
             {facts.map((f) => (
               <div class="py-8 sm:px-8 sm:first:pl-0 sm:last:pr-0">
@@ -159,14 +159,14 @@ const facts = t.facts.filter((f) => isPublishable(f.value, import.meta.env.PROD)
     </section>
 
     <!-- Antes de decidir -->
-    <section class="surface-blush on-blush py-[clamp(3.5rem,2.5rem+4vw,6rem)]" aria-labelledby="before-title">
+    <section class="surface-rose on-rose scallop py-[clamp(3.5rem,2.5rem+4vw,6rem)]" aria-labelledby="before-title">
       <div class="container-x grid gap-8 lg:grid-cols-12" data-reveal>
         <h2 id="before-title" class="t-h2 lg:col-span-5">{ui.beforeDeciding}</h2>
         <ul class="grid gap-4 lg:col-span-7" role="list">
           {
             t.beforeDeciding.map((item) => (
               <li class="flex items-start gap-3 text-[1.0625rem]">
-                <Icon name="check" class="mt-[0.2em] text-plum" />
+                <Icon name="check" class="mt-[0.2em] text-berry" />
                 <span>{item}</span>
               </li>
             ))
@@ -197,7 +197,7 @@ const facts = t.facts.filter((f) => isPublishable(f.value, import.meta.env.PROD)
               <Icon name="arrow-left" />
               {ui.prevTreatment}
             </span>
-            <span class="font-serif text-2xl text-ink group-hover:text-plum">{prev.name}</span>
+            <span class="font-serif text-2xl text-ink group-hover:text-berry">{prev.name}</span>
           </a>
         </li>
         <li class="sm:text-right">
@@ -206,7 +206,7 @@ const facts = t.facts.filter((f) => isPublishable(f.value, import.meta.env.PROD)
               {ui.nextTreatment}
               <Icon name="arrow-right" />
             </span>
-            <span class="font-serif text-2xl text-ink group-hover:text-plum">{next.name}</span>
+            <span class="font-serif text-2xl text-ink group-hover:text-berry">{next.name}</span>
           </a>
         </li>
       </ul>
@@ -221,6 +221,6 @@ const facts = t.facts.filter((f) => isPublishable(f.value, import.meta.env.PROD)
     width: 1rem;
     height: 0.5rem;
     border-radius: 100% 2px;
-    background: var(--color-sage);
+    background: var(--color-raspberry);
   }
 </style>

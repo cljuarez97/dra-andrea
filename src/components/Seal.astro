@@ -1,6 +1,7 @@
 ---
-// Sello circular: la frase rodea el monograma. Ornamental (aria-hidden): la misma frase aparece como
-// texto real en la página. Texto en sage-ink (6.73:1 sobre marfil).
+// Sello de etiqueta antigua: borde festoneado, filete punteado en oro y la frase rodeando el monograma.
+// Ornamental (aria-hidden): la misma frase aparece como texto real en la página. Texto en baya (9.38:1
+// sobre paper).
 import mark from '../assets/brand/mark.svg?raw';
 
 interface Props {
@@ -13,14 +14,24 @@ const id = 'seal-ring-path';
 // La frase da una vuelta completa; textLength la ajusta a la circunferencia (2π·46 ≈ 289).
 const ring = `${text.replace(/\.$/, '')} · `;
 // El monograma (rejilla de 48) centrado en el disco interior (r=34).
-const inner = mark.replace('<svg ', '<svg x="38" y="37" width="44" height="44" class="seal-mono" ');
+const inner = mark.replace('<svg ', '<svg x="38" y="38" width="44" height="44" class="seal-mono" ');
+// Borde festoneado: 28 ondas sobre un círculo de r=56 (cada una, un arco que sobresale hacia fuera).
+const waves = 28;
+const base = 56;
+const point = (i: number) => {
+  const a = (i / waves) * Math.PI * 2 - Math.PI / 2;
+  return [60 + base * Math.cos(a), 60 + base * Math.sin(a)].map((n) => n.toFixed(2)).join(' ');
+};
+const bump = (base * Math.sin(Math.PI / waves) * 1.08).toFixed(2);
+const scallop = `M${point(0)}${Array.from({ length: waves }, (_, i) => `A${bump} ${bump} 0 0 1 ${point(i + 1)}`).join('')}Z`;
 ---
 <div class:list={['seal', className]} aria-hidden="true">
   <svg viewBox="0 0 120 120" width="120" height="120">
     <defs>
       <path id={id} d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0" />
     </defs>
-    <circle cx="60" cy="60" r="59" class="seal-disc" />
+    <path d={scallop} class="seal-disc" />
+    <circle cx="60" cy="60" r="53.4" class="seal-dots" />
     <circle cx="60" cy="60" r="34" class="seal-inner" />
     <g class="seal-ring">
       <text class="seal-text" textLength="289" lengthAdjust="spacingAndGlyphs">
@@ -44,15 +55,23 @@ const inner = mark.replace('<svg ', '<svg x="38" y="37" width="44" height="44" c
   }
   .seal-disc {
     fill: var(--color-paper);
-    stroke: var(--color-sage);
+    stroke: var(--color-gold);
     stroke-width: 1;
   }
+  .seal-dots {
+    fill: none;
+    stroke: var(--color-gold);
+    stroke-width: 0.9;
+    stroke-dasharray: 0.1 2.6;
+    stroke-linecap: round;
+  }
   .seal-inner {
-    fill: var(--color-sage-soft);
-    stroke: none;
+    fill: var(--color-blush);
+    stroke: var(--color-gold);
+    stroke-width: 0.6;
   }
   .seal-text {
-    fill: var(--color-sage-ink);
+    fill: var(--color-berry);
     font-family: var(--font-sans);
     font-size: 8.25px;
     font-weight: 600;
@@ -60,7 +79,7 @@ const inner = mark.replace('<svg ', '<svg x="38" y="37" width="44" height="44" c
     text-transform: uppercase;
   }
   .seal :global(.seal-mono) {
-    color: var(--color-plum);
+    color: var(--color-berry);
   }
   .seal :global(.mark-leaf) {
     fill: var(--color-paper);

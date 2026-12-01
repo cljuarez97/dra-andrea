@@ -8,8 +8,8 @@
   "scope": "/dra-andrea-landing/",
   "display": "standalone",
   "orientation": "portrait",
-  "theme_color": "#5C2A4F",
-  "background_color": "#FAF6F1",
+  "theme_color": "#7E1D48",
+  "background_color": "#FBF3EA",
   "icons": [
     {
       "src": "/dra-andrea-landing/icon-192.png",

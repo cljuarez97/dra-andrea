@@ -22,7 +22,7 @@ const cta = nav[nav.length - 1]!;
                 aria-current={current}
                 class:list={[
                   'nav-link press relative inline-flex min-h-11 items-center px-3.5 text-[0.9375rem] font-medium no-underline',
-                  current ? 'text-plum' : 'text-ink hover:text-plum',
+                  current ? 'text-berry' : 'text-ink hover:text-berry',
                 ]}
               >
                 {item.label}
@@ -43,7 +43,7 @@ const cta = nav[nav.length - 1]!;
 </header>
 
 <style>
-  /* Página actual: una hoja bajo el enlace (no solo color). */
+  /* Página actual: una hoja frambuesa bajo el enlace (no solo color; 5.74 sobre pergamino). */
   .nav-link[aria-current]::after {
     content: '';
     position: absolute;
@@ -52,7 +52,7 @@ const cta = nav[nav.length - 1]!;
     width: 0.875rem;
     height: 0.4rem;
     border-radius: 100% 2px;
-    background: var(--color-sage);
+    background: var(--color-raspberry);
     transform: translateX(-50%);
   }
 </style>

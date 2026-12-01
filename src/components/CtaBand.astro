@@ -1,5 +1,5 @@
 ---
-// Cierre de página: reservar + alternativa por WhatsApp, sobre ciruela, con dos hojas como eco del monograma.
+// Cierre de página: reservar + alternativa por WhatsApp, sobre baya, con un arco vino y su contorno en oro.
 import Icon from './Icon.astro';
 import Sprig from './Sprig.astro';
 import { booking, home, site } from '../data/content';
@@ -16,7 +16,7 @@ const { title = booking.title, text = booking.intro, treatment } = Astro.props;
 // El parámetro `tratamiento` lo lee src/scripts/booking-page.ts.
 const bookingHref = href(treatment ? `/agendar/?tratamiento=${treatment}` : '/agendar/');
 ---
-<section class="cta-band on-dark bg-plum text-paper" aria-labelledby="cta-band-title">
+<section class="cta-band on-dark bg-berry text-paper" aria-labelledby="cta-band-title">
   <span class="cta-leaf" aria-hidden="true"></span>
   <span class="cta-leaf-line" aria-hidden="true"></span>
   <div class="container-x relative grid gap-10 py-[clamp(4rem,2.5rem+5vw,7rem)] lg:grid-cols-[1.4fr_1fr] lg:items-end" data-reveal>
@@ -48,24 +48,24 @@ const bookingHref = href(treatment ? `/agendar/?tratamiento=${treatment}` : '/ag
   .cta-title {
     font-size: clamp(2.25rem, 1.7rem + 2.6vw, 3.5rem);
   }
-  /* Hoja rellena en ciruela profunda y, desplazado, su contorno en salvia: profundidad sin sombras. */
+  /* Arco relleno en vino y, desplazado, su contorno en oro viejo: profundidad sin sombras. */
   .cta-leaf,
   .cta-leaf-line {
     position: absolute;
     z-index: -1;
-    width: clamp(14rem, 10rem + 14vw, 24rem);
-    aspect-ratio: 1;
-    border-radius: 100% 6px;
+    width: clamp(13rem, 9rem + 13vw, 22rem);
+    aspect-ratio: 3 / 4;
+    border-radius: var(--arch);
     pointer-events: none;
   }
   .cta-leaf {
     right: clamp(-8rem, -3rem - 6vw, -2rem);
-    bottom: -6rem;
-    background: var(--color-plum-deep);
+    bottom: -9rem;
+    background: var(--color-wine);
   }
   .cta-leaf-line {
     right: clamp(-5rem, 0rem - 6vw, 1rem);
-    bottom: -3.5rem;
-    border: 1px solid color-mix(in oklab, var(--color-sage) 70%, transparent);
+    bottom: -6.5rem;
+    border: 1px solid color-mix(in oklab, var(--color-gold) 70%, transparent);
   }
 </style>

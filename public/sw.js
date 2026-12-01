@@ -1,5 +1,5 @@
 // Service worker de la Clínica Ginecológica Dra. Andrea. Sube VERSION al cambiar PRECACHE para invalidar cachés viejas.
-const VERSION = 'v7';
+const VERSION = 'v8';
 const BASE = '/dra-andrea-landing/';
 const PAGES = `pages-${VERSION}`;
 const ASSETS = `assets-${VERSION}`;
