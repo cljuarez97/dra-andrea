@@ -2,7 +2,7 @@
 const VERSION = 'v9';
 // Las webs de las clínicas comparten el dominio cljuarez97.github.io y con él la caché: cada una usa su prefijo.
 const SITE = 'dra-andrea';
-const BASE = '/dra-andrea-landing/';
+const BASE = '/dra-andrea/';
 const PAGES = `${SITE}-pages-${VERSION}`;
 const ASSETS = `${SITE}-assets-${VERSION}`;
 const IMAGES = `${SITE}-images-${VERSION}`;

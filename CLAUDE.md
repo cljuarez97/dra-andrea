@@ -1,10 +1,10 @@
-# dra-andrea-landing
+# dra-andrea
 
 Sitio de la Clínica Ginecológica Dra. Andrea (nombre corto «Dra. Andrea»): ginecología y obstetricia en Ciudad de Guatemala. Astro estático multipágina con experiencia tipo app (ClientRouter + barra inferior en móvil) y PWA. Las citas las recibe Bichitech, el sistema de gestión de la clínica.
 
 ## Stack
 
-- Astro 7 (`output` estático), `base: '/dra-andrea-landing'`, `trailingSlash: 'always'`, `@astrojs/sitemap` (excluye `offline` y `404`).
+- Astro 7 (`output` estático), `base: '/dra-andrea'`, `trailingSlash: 'always'`, `@astrojs/sitemap` (excluye `offline` y `404`).
 - Tailwind CSS 4 vía `@tailwindcss/vite`. Tokens en `src/styles/global.css` (`@theme`); los colores por defecto de Tailwind están desactivados: usa solo tokens. Los contrastes calculados de cada pareja están en la cabecera del CSS.
   - Marca ("botica de rosas", vintage femenino): `berry` (tinta de marca, enlaces, foco), `raspberry` (botón principal y acento pequeño: versalitas, iconos), `wine` (sección oscura), `rose` (banda de rosa antiguo), `blush` (banda rubor), `peach` (banda durazno), `rose-deep` (solo ornamento y texto ≥24px), `gold` (oro viejo: filetes y ornamentos, nunca texto sobre claro), `gold-light` (acento sobre oscuro), `gold-ink` (etiqueta pequeña: lema del logotipo).
   - Neutros: `ivory` (pergamino, fondo), `card`, `paper`, `ink` (texto), `muted`, `field` (bordes de campos, ≥3:1), `mist` (secundario sobre oscuro), `line`. Estados: `danger`, `success`.
@@ -40,7 +40,7 @@ Sitio de la Clínica Ginecológica Dra. Andrea (nombre corto «Dra. Andrea»): g
 
 ## Comandos
 
-- `pnpm dev` — servidor de desarrollo (http://localhost:4321/dra-andrea-landing/).
+- `pnpm dev` — servidor de desarrollo (http://localhost:4321/dra-andrea/).
 - `pnpm build` — build a `dist/`.
 - `pnpm preview` — sirve `dist/` (Astro 7 lo deja en segundo plano; detenlo con `pnpm astro preview stop`).
 - `pnpm test` — Vitest.

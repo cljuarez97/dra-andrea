@@ -1,4 +1,4 @@
-# dra-andrea-landing
+# dra-andrea
 
 Sitio de la Clínica Ginecológica Dra. Andrea: ginecología y obstetricia en Ciudad de Guatemala, con solicitud de citas en línea a través de Bichitech.
 
@@ -8,7 +8,7 @@ Sitio de la Clínica Ginecológica Dra. Andrea: ginecología y obstetricia en Ci
 
 ```sh
 pnpm install
-pnpm dev      # http://localhost:4321/dra-andrea-landing/
+pnpm dev      # http://localhost:4321/dra-andrea/
 pnpm test && pnpm check && pnpm build
 ```
 

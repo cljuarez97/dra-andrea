@@ -3,9 +3,9 @@ import { currentFor, isActive, routeOf, whatsappUrl, mapsUrl } from './url';
 
 describe('routeOf', () => {
   it('quita la base y normaliza la barra final', () => {
-    expect(routeOf('/dra-andrea-landing/servicios/x', '/dra-andrea-landing')).toBe('/servicios/x/');
-    expect(routeOf('/dra-andrea-landing/', '/dra-andrea-landing')).toBe('/');
-    expect(routeOf('/dra-andrea-landing', '/dra-andrea-landing')).toBe('/');
+    expect(routeOf('/dra-andrea/servicios/x', '/dra-andrea')).toBe('/servicios/x/');
+    expect(routeOf('/dra-andrea/', '/dra-andrea')).toBe('/');
+    expect(routeOf('/dra-andrea', '/dra-andrea')).toBe('/');
   });
 });
 
