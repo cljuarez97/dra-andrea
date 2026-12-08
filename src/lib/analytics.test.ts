@@ -15,10 +15,10 @@ describe('track', () => {
 describe('eventForHref', () => {
   it('reconoce los caminos hacia una cita', () => {
     expect(eventForHref('https://wa.me/50231045178?text=Hola')).toBe('whatsapp');
-    expect(eventForHref('/dra-andrea-landing/agendar/')).toBe('clic-solicitar');
-    expect(eventForHref('/dra-andrea-landing/agendar/?tratamiento=x')).toBe('clic-solicitar');
+    expect(eventForHref('/dra-andrea/agendar/')).toBe('clic-solicitar');
+    expect(eventForHref('/dra-andrea/agendar/?tratamiento=x')).toBe('clic-solicitar');
   });
   it('ignora el resto', () => {
-    expect(eventForHref('/dra-andrea-landing/servicios/')).toBeNull();
+    expect(eventForHref('/dra-andrea/servicios/')).toBeNull();
   });
 });

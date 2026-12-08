@@ -1,13 +1,13 @@
-// Enlaces internos que respetan `base` (GitHub Pages sirve el sitio en /dra-andrea-landing/).
+// Enlaces internos que respetan `base` (GitHub Pages sirve el sitio en /dra-andrea/).
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-/** `href('/servicios/')` → `/dra-andrea-landing/servicios/`. */
+/** `href('/servicios/')` → `/dra-andrea/servicios/`. */
 export function href(path: string): string {
   if (/^(https?:|mailto:|tel:|#)/.test(path)) return path;
   return `${BASE}${path.startsWith('/') ? path : `/${path}`}`;
 }
 
-/** Ruta sin `base`, con barra final: `/dra-andrea-landing/servicios/x/` → `/servicios/x/`. */
+/** Ruta sin `base`, con barra final: `/dra-andrea/servicios/x/` → `/servicios/x/`. */
 export function routeOf(pathname: string, base: string = BASE): string {
   let p = pathname.startsWith(base) ? pathname.slice(base.length) : pathname;
   if (!p.startsWith('/')) p = `/${p}`;

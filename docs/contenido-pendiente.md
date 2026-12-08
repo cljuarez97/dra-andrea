@@ -37,5 +37,5 @@ y fechas de control. Los debe escribir o aprobar la doctora.
 ## Cuentas
 
 - [ ] Umami: crear la cuenta y pegar `src` y `websiteId` en `site.analytics`
-- [ ] Dominio propio (quita `/dra-andrea-landing` de la dirección; cambia `site` y `base`)
+- [ ] Dominio propio (quita `/dra-andrea` de la dirección; cambia `site` y `base`)
 - [ ] Search Console y Perfil de Empresa de Google de la clínica (ver `docs/seo-geo.md`)

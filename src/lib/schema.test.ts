@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { treatments, visit } from '../data/content';
 import { breadcrumbNode, clinicNode, faqNode, procedureNode, treatmentListNode, webPageNode, websiteNode } from './schema';
 
-const root = 'https://x.test/dra-andrea-landing/';
+const root = 'https://x.test/dra-andrea/';
 const image = `${root}og.jpg`;
 
 describe('clinicNode', () => {

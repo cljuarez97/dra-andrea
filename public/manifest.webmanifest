@@ -3,26 +3,26 @@
   "short_name": "Dra. Andrea",
   "description": "Ginecología y obstetricia en Ciudad de Guatemala. Solicita tu cita.",
   "lang": "es-GT",
-  "id": "/dra-andrea-landing/",
-  "start_url": "/dra-andrea-landing/",
-  "scope": "/dra-andrea-landing/",
+  "id": "/dra-andrea/",
+  "start_url": "/dra-andrea/",
+  "scope": "/dra-andrea/",
   "display": "standalone",
   "orientation": "portrait",
   "theme_color": "#7E1D48",
   "background_color": "#FBF3EA",
   "icons": [
     {
-      "src": "/dra-andrea-landing/icon-192.png",
+      "src": "/dra-andrea/icon-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/dra-andrea-landing/icon-512.png",
+      "src": "/dra-andrea/icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
     },
     {
-      "src": "/dra-andrea-landing/icon-maskable-512.png",
+      "src": "/dra-andrea/icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
